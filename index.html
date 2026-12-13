@@ -335,6 +335,7 @@ h1,h2{letter-spacing:-.025em;font-weight:800}h1 .em{font-weight:800}.clock{font-
      <button class="b alt small-b" id="toggleEn" type="button" style="color:#fff">Show English</button>
      <button class="b alt small-b" id="prep" type="button" style="color:#fff">Start prep time</button>
      <button class="b small-b" id="listen" type="button" hidden>▶ Listen to the question</button>
+     <button class="b alt small-b" id="hint" type="button" style="color:#fff" hidden>Show the question</button>
      <button class="b alt small-b" id="prevQ" type="button" style="color:#fff" hidden>← Back</button>
      <button class="b alt small-b" id="nextQ" type="button" style="color:#fff" hidden>Next question →</button>
     </div>
@@ -905,11 +906,11 @@ function renderTop(){
  $('pPrep').textContent=mode==='pres'?`Plan: ${fmt(t.prep)}`:`4 questions`;
  const en=showEn??(lv<=2);
  if(mode==='pres'){
-  $('qn').hidden=true;$('pText').className='ptext';$('pText').textContent=t.p;
+  $('qn').hidden=true;$('pText').hidden=false;$('pText').className='ptext';$('pText').textContent=t.p;
   $('pEn').textContent=t.en;$('pEn').hidden=!en;
   $('inc').innerHTML=`<li style="background:none;border:0;padding-left:0;color:#9bc4e2" lang="en">Include:</li>`+t.inc.map(x=>`<li>${esc(x)}</li>`).join('');$('inc').hidden=false;
  }else{
-  $('qn').hidden=false;$('qn').textContent=`Question ${qi+1} of 4`;
+  $('qn').hidden=false;$('qn').textContent=`Question ${qi+1} of 4`;$('pText').hidden=true;
   $('pText').className='qtext';$('pText').textContent=t.q[qi];
   $('pEn').hidden=true;$('inc').hidden=false;
   $('inc').innerHTML=`<li style="background:none;border:0;padding-left:0;color:#9bc4e2" lang="en">Every answer:</li>`+l.qa.map(x=>`<li lang="en">${esc(x[0])}</li>`).join('');
@@ -1129,11 +1130,32 @@ $('gCopyIntBlank').addEventListener('click',()=>copy(gemInt(false),'Blank prompt
 
 /* ---------- question audio (ElevenLabs files, when uploaded) ---------- */
 let qAudio=null;
+let audioOK=false;
 function checkAudio(){
- qAudio=null;$('listen').hidden=true;$('listen').textContent='▶ Listen to the question';if(mode!=='conv')return;
- const src=`audio/${T().id}-q${qi+1}.mp3`,a=new Audio();a.preload='metadata';
- a.onloadedmetadata=()=>{if(a.src.endsWith(src)){$('listen').hidden=false;qAudio=a}};a.onerror=()=>{};a.src=src;
+ qAudio=null;audioOK=false;$('listen').hidden=true;$('listen').textContent='▶ Listen to the question';if(mode!=='conv')return renderHint();
+ const f=`${T().id}-q${qi+1}.mp3`,tries=['audio/'+f,f],want=f;
+ const use=src=>{if(mode!=='conv'||!`${T().id}-q${qi+1}.mp3`.endsWith(want))return;const a=new Audio(src);a.preload='auto';qAudio=a;audioOK=true;$('listen').hidden=false;renderHint()};
+ const probe=i=>{if(i>=tries.length){renderHint();return}
+  fetch(tries[i],{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))use(tries[i]);else probe(i+1)}).catch(()=>{
+   const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>use(tries[i]);a.onerror=()=>probe(i+1);a.src=tries[i];});
+ };
+ probe(0);renderHint();
 }
+/* question text is hidden until the student needs it */
+const shown={};
+const qKey=()=>`${T().id}-${qi}`;
+function answered(){const m=$('tx').value.match(new RegExp('\\[Q'+(qi+1)+'\\]([^\\[]*)'));return !!(m&&toks(m[1]).length>=2)}
+function renderHint(){
+ if(mode!=='conv'){$('hint').hidden=true;return}
+ const vis=!audioOK||shown[qKey()];
+ $('pText').hidden=!vis;
+ const locked=lv>=3&&!answered()&&!shown[qKey()];
+ $('hint').hidden=!audioOK;
+ $('hint').disabled=locked;
+ $('hint').textContent=vis?'Hide the question':locked?'🔒 Answer first, then see the question':'Show the question (hint)';
+ $('qn').textContent=`Question ${qi+1} of 4`+(vis?'':lv>=3?' · Listen and answer without reading':' · Listen first; peek only if you need to');
+}
+$('hint').addEventListener('click',()=>{shown[qKey()]=!shown[qKey()];renderHint()});
 $('listen').addEventListener('click',()=>{
  if(!qAudio)return;unlockAudio();
  if(!qAudio.paused){qAudio.pause();setStatus('Ready','');$('listen').textContent='▶ Listen to the question';return}
@@ -1170,7 +1192,7 @@ $('tline').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');
 $('toggleEn').addEventListener('click',()=>{showEn=!(showEn??(lv<=2));renderTop()});
 $('nextQ').addEventListener('click',()=>{if(qAudio&&!qAudio.paused)qAudio.pause();qi=(qi+1)%4;renderTop();resetClock();setStatus('Ready','')});
 $('prevQ').addEventListener('click',()=>{if(qAudio&&!qAudio.paused)qAudio.pause();qi=Math.max(0,qi-1);renderTop();resetClock();setStatus('Ready','')});
-$('tx').addEventListener('input',()=>{$('sampleNote').hidden=true;saveDraft()});
+$('tx').addEventListener('input',()=>{$('sampleNote').hidden=true;saveDraft();renderHint()});
 $('analyze').addEventListener('click',()=>{renderFeedback();$('ind').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('toDoc').addEventListener('click',e=>{
  const t=$('tx').value.trim();if(!t){e.preventDefault();toast('Record or type your answer first.');return}
@@ -1214,7 +1236,7 @@ function startRec(){
  beep('go');
  dict.start({language:'es'}).catch(e=>{const c=e&&e.code;setStatus('Ready','');toast(c==='not_granted'?'No microphone permission: type your answer instead.':c==='no_gesture'?'Your turn! Press the mic to answer.':'The microphone couldn’t start. Try again.')});
 }
-$('redo').addEventListener('click',()=>{
+$('redo').addEventListener('click',()=>{setTimeout(renderHint,0);
  if(dict&&state!=='idle')dict.stop().catch(()=>{});
  const t=$('tx'),re=new RegExp('\\n?\\[Q'+(qi+1)+'\\][^\\[]*','g');t.value=t.value.replace(re,'').trim();
  stopClock();clearRec();saveDraft();renderFeedback();setStatus('Ready','');toast('Answer '+(qi+1)+' erased. Listen again or press the mic.');
@@ -1244,7 +1266,7 @@ function showRecording(b){
 function wire(d,hint){
  dict=d;$('micHint').textContent=hint;
  d.onPartial(({text})=>{$('live').textContent=text});
- d.onFinal(({text})=>{const t=$('tx');t.value=/\s$|\]\s?$/.test(t.value)||!t.value?t.value+text.replace(/^\s+/,''):t.value+text;$('live').textContent='';$('sampleNote').hidden=true;saveDraft();if(state==='idle')renderFeedback()});
+ d.onFinal(({text})=>{setTimeout(renderHint,0);const t=$('tx');t.value=/\s$|\]\s?$/.test(t.value)||!t.value?t.value+text.replace(/^\s+/,''):t.value+text;$('live').textContent='';$('sampleNote').hidden=true;saveDraft();if(state==='idle')renderFeedback()});
  d.onState(({state:s})=>{state=s;const on=s==='listening';$('rec').classList.toggle('on',on);$('mic').setAttribute('aria-label',on?'Stop':'Start speaking');
   if(on)startClock();else if(s==='idle'){const was=!!tick;stopClock();if(was)beep('end');setStatus(mode==='conv'&&qi<3?'Done. Next question when you’re ready':'Done. Check your speaking below','');saveDraft();if($('tx').value.trim())renderFeedback()}});
 }

@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Voz del Caballero</title>
+<meta name="claude:search" content="A Spanish speaking-practice studio for high school Spanish 1 through 4. Students pick their level and unit, read a presentation prompt or answer four conversation questions, record themselves, and get instant feedback on vocabulary, organization, transitions and level-appropriate grammar, with a grammar timeline and Gemini prompts for deeper feedback. Navy and Columbia blue school design with a faded knight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1124);--ink:light-dark(#121630,#eef0fa);--mute:light-dark(#555b78,#a9afcb);
+--co:light-dark(#2340d8,#16255f);--co2:light-dark(#1a31ad,#0f1a47);--coral:#ff6a4d;--line:light-dark(#dfe3f2,#2a3157);
+--card:light-dark(#f3f5fc,#151a35);--ok:light-dark(#1a7f5a,#5fd3a5);--warn:light-dark(#b3261e,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--co);color:#fff}
+.hero p.sub{color:#dfe5ff;max-width:60ch;margin:10px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid #ffffff66;background:transparent;color:#fff;border-radius:999px;padding:10px 16px;font:500 15px "Plus Jakarta Sans",system-ui,sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#14206b;border-color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:stretch}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.prompt{background:var(--co2);border-radius:20px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:#c8d1ff;font-size:14px}
+.ptext{font-size:clamp(19px,2.2vw,24px);line-height:1.4;font-weight:500;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.b{font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:12px;padding:11px 18px;min-height:44px;border:0;cursor:pointer;background:#fff;color:#14206b}
+button.b.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+button.b.co{background:var(--coral);color:#1b0a05}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+select{font:16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:10px;padding:8px 10px;min-height:44px;background:#fff;color:#14206b;border:0}
+.rec{background:#0b0f2a;border-radius:20px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff}
+.wave{width:100%;height:90px;display:flex;align-items:center;justify-content:center;gap:4px}
+.wave i{display:block;width:6px;border-radius:3px;background:#5b72ff;height:20%;transition:height .25s}
+.rec.on .wave i{background:var(--coral);animation:w 1s ease-in-out infinite}
+@keyframes w{50%{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.rec.on .wave i{animation:none}}
+.mic{width:112px;height:112px;border-radius:50%;border:0;background:var(--coral);color:#1b0a05;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px #ff6a4d33}
+.mic svg{width:44px;height:44px}
+.rec.on .mic{background:#fff}
+.clock{font:800 40px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em}
+.clock small{font:500 15px "Plus Jakarta Sans",system-ui,sans-serif;color:#aab4ff}
+.hint{font-size:14px;color:#b9c2f0;max-width:40ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:260px;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.live{color:var(--mute);font-style:italic;min-height:1.5em;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.ind{display:grid;gap:12px;margin-bottom:18px}
+.ir{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+@media(max-width:480px){.ir{grid-template-columns:minmax(0,1fr) 7em}.ir .bar{grid-column:1/-1;order:3}}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:12px}
+.bar span{background:var(--line);border-radius:3px}
+.bar span.f{background:var(--co)}
+:root[data-theme=dark] .bar span.f{background:#7b8cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span.f{background:#7b8cff}}
+.lvl{font-weight:600;text-align:end}
+.big{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 18px}
+.big div{font-size:14px;color:var(--mute)}
+.big b{display:block;font:800 34px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+.box{border-top:1.5px solid var(--line);padding-top:14px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+.fix{color:var(--warn);font-weight:600}
+ul.cl{margin:6px 0 0;padding-left:1.1em}
+ul.cl li{margin:4px 0}
+.ai{background:var(--card);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;min-height:3em}
+.scaf{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.step p{margin:0;font-size:15px}
+.step .ej{color:var(--mute);font-style:italic;margin-top:6px}
+.cn{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.zone{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.log table{width:100%;border-collapse:collapse;font-size:15px}
+.log th,.log td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.log th{font-size:14px;color:var(--mute);font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.s{opacity:1}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+[hidden]{display:none!important}
+/* ---- Prospect theme ---- */
+:root{--navy:#0f1e3d;--navy2:#1a3260;--cb:#9bc4e2;--cb2:#d6e8f6;--cbd:#5f8fb8;
+--bg:light-dark(#ffffff,#0a1326);--ink:light-dark(#0f1e3d,#e8eef8);--mute:light-dark(#566178,#9fb0c9);
+--line:light-dark(#dfe6ef,#22314e);--card:light-dark(#f5f8fc,#101c35);--co:light-dark(#1f3f73,#9bc4e2);--coral:#9bc4e2;--warn:light-dark(#b42318,#ff8a80)}
+h1,h2{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}
+h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.005em}
+.top{background:#0a1530;color:#c9dcef;font-size:14px;border-bottom:1px solid rgba(155,196,226,.18)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px max(5vw,16px)}
+.top b{color:#fff;font-weight:600}
+@media(max-width:560px){.top .tr{display:none}}
+.hero{position:relative;color:#fff;background:
+ radial-gradient(900px 420px at 88% -8%,rgba(155,196,226,.22),transparent 62%),
+ radial-gradient(700px 500px at -6% 110%,rgba(42,76,134,.55),transparent 60%),
+ repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px),
+ linear-gradient(180deg,#12244a 0%,#0d1b38 55%,#0a1530 100%);
+ border-bottom:1px solid rgba(155,196,226,.2)}
+.hero p.sub{color:#cdddee}
+.kicker{color:var(--cb);font-weight:600;letter-spacing:.01em}
+.seg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.seg button{color:#dbe7f3}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#bcd8ee,#9bc4e2);color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.chip{border-color:rgba(155,196,226,.35);color:#e3edf7;background:rgba(255,255,255,.03);transition:background .15s,border-color .15s}
+.chip:hover{background:rgba(155,196,226,.1);border-color:rgba(155,196,226,.6)}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.prompt{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);
+ box-shadow:0 24px 48px -24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.meta{color:#b8cde3}
+.qn{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--cb)}
+.rec{background:radial-gradient(120% 90% at 50% 20%,#1c3768 0%,#0e1c3a 55%,#081127 100%);border:1px solid rgba(155,196,226,.18);
+ box-shadow:0 24px 48px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+.wave i{background:linear-gradient(180deg,#d6e8f6,#5f8fb8);opacity:.85}
+.rec.on .wave i{background:linear-gradient(180deg,#ffb4b0,#e5484d)}
+.mic{background:radial-gradient(circle at 34% 28%,#eaf4fc 0%,#a9cde8 45%,#6f9fc4 100%);color:var(--navy);
+ box-shadow:0 0 0 10px rgba(155,196,226,.12),0 0 0 22px rgba(155,196,226,.05),0 14px 30px rgba(0,0,0,.5),inset 0 -5px 12px rgba(15,30,61,.28),inset 0 2px 2px rgba(255,255,255,.6);transition:transform .15s}
+.mic:hover{transform:translateY(-1px)}
+.rec.on .mic{background:radial-gradient(circle at 34% 28%,#ffd2cf 0%,#ef6b67 45%,#c9302c 100%);color:#fff;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.45),0 14px 30px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 26px rgba(229,72,77,0),0 14px 30px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.rec.on .mic{animation:none}}
+.clock{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.clock small{color:#a9c3dc}
+.hint{color:#b3c6da}
+button.b{box-shadow:0 1px 2px rgba(15,30,61,.12);transition:filter .15s,transform .15s}
+button.b:hover:not(:disabled){filter:brightness(1.05)}
+button.b:active:not(:disabled){transform:translateY(1px)}
+.hero button.b:not(.alt){background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hero button.b.alt,.rec button.b.alt{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+button.b.co{background:linear-gradient(180deg,#24467d,#1a3260);color:#fff;box-shadow:0 6px 16px -6px rgba(15,30,61,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+button.b.alt{border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+select{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--cb);outline-offset:2px}
+textarea{background:var(--bg);border:1px solid var(--line);box-shadow:inset 0 1px 3px rgba(15,30,61,.06),0 1px 0 rgba(255,255,255,.6);transition:border-color .15s,box-shadow .15s}
+textarea:focus{border-color:var(--cbd);box-shadow:0 0 0 4px rgba(155,196,226,.25)}
+.fb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,28px);box-shadow:0 1px 2px rgba(15,30,61,.05),0 18px 40px -28px rgba(15,30,61,.35)}
+.big b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;color:var(--co)}
+.bar{height:10px}.bar span{background:light-dark(#e2e9f2,#22314e);border-radius:5px}
+.bar span.f{background:linear-gradient(90deg,#1f3f73,#3d6aa8)}
+:root[data-theme=dark] .bar span.f{background:linear-gradient(90deg,#6f9fc4,#9bc4e2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span.f{background:linear-gradient(90deg,#6f9fc4,#9bc4e2)}}
+.lvl{color:var(--co)}
+.box{border-top:1px solid var(--line)}
+.tag{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 1px rgba(15,30,61,.04)}
+.ai{background:var(--card);border:1px solid var(--line)}
+.zone{color:var(--co);font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0}
+.scaf{background:linear-gradient(180deg,light-dark(#eef4fa,#0d1830),light-dark(#f7fafd,#0a1326));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,30,61,.05),0 12px 28px -20px rgba(15,30,61,.3)}
+.step .ej{color:var(--co)}
+.ans div{background:var(--bg);border:1px solid var(--line)}
+.ans b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--co)}
+.log th{border-bottom:2px solid var(--line)}
+.foot{background:#0a1530;color:#a9bfd6;font-size:14px;border-top:3px solid var(--cb)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px max(5vw,16px)}
+.foot b{color:#fff;font-weight:600}
+.ptext{font-size:clamp(18px,1.9vw,21px);line-height:1.5}
+.ir{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 6.5em}
+@media(max-width:480px){.ir{grid-template-columns:minmax(0,1fr) 6.5em}}
+textarea{min-height:420px}
+.toast{background:var(--navy);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#ffffff1f;border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;color:#fff;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;padding:9px 16px;min-height:44px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#14206b}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px}
+.kicker{font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;color:#c8d1ff;margin:0 0 6px}
+.tl{font-style:italic}
+.qn{font:800 20px "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;margin:0}
+.chip small{opacity:.75;font-size:13px}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.ans div{background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mute)}
+.ans b{display:block;font:800 22px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#c4def1,#9bc4e2);color:#0f1e3d;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.seg button{color:#dbe7f3}
+.th{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.th h2{margin:0}
+.pb{display:grid;gap:8px;justify-items:center;width:100%}.pb audio{width:100%;max-width:340px}
+a.b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:12px;padding:11px 18px;min-height:44px}
+.th .row{gap:8px}.th .b{padding:9px 14px;font-size:15px}
+.lv{padding-top:0}.up{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.up>li{box-shadow:0 1px 2px rgba(15,30,61,.05),0 12px 28px -22px rgba(15,30,61,.35)}.up .cl{margin-top:4px}.up .cl li{margin:6px 0}.up .addc{background:var(--card)}
+.up>li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.up .cl{padding-left:1.1em}
+.up .cat{display:block;font-size:13px;font-weight:700;color:var(--co);margin-bottom:4px}
+.up q{display:block;quotes:none;font-style:italic;color:var(--mute);margin:2px 0 6px}
+.up mark{background:light-dark(#d6e8f6,#24406e);color:inherit;border-radius:3px;padding:0 2px}
+.up .try{font-style:italic}
+.stage{align-items:start}
+@media(min-width:701px){.stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(min-width:761px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1100px){textarea{min-height:300px}}
+a.b.alt{border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.hero a.b.alt,.rec a.b.alt{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04);color:#fff}
+button,a.b,.chip,.seg button,.mic{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#0f1e3d;--mute:#566178;--line:#dfe6ef;--card:#f5f8fc;--co:#1f3f73;--warn:#b42318}.bar span{background:#e2e9f2}.scaf{background:linear-gradient(180deg,#eef4fa,#f7fafd)}.up mark{background:#d6e8f6}.goal.ok{border-color:#9bc4e2;background:#e8f2fb}.tstop.now{background:#e8f2fb}.tstop:hover{background:#f1f6fb}}
+@media(max-width:1000px){.ir{grid-template-columns:minmax(0,1fr) 6.5em}.ir .bar{grid-column:1/-1;order:3}}
+/* ---- stronger contrast ---- */
+:root{--mute:light-dark(#3d4860,#c6d3e4);--line:light-dark(#c3cfdf,#3a4d73);--ink:light-dark(#0b1733,#f2f6fb)}
+.hero p.sub{color:#eaf1f9}
+.kicker{color:#c9e0f2}
+.meta{color:#dbe7f3}
+.hint{color:#d6e3f0}
+.clock small{color:#d0e0ef}
+.top{color:#e3ecf6}
+.foot{color:#d3deea}
+.seg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.seg button{color:#ffffff}
+.chip{border-color:rgba(201,224,242,.75);color:#ffffff;background:rgba(255,255,255,.06)}
+.hero button.b.alt,.rec button.b.alt,.hero a.b.alt,.rec a.b.alt{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}
+.prompt{border-color:rgba(255,255,255,.24)}
+.rec{border-color:rgba(201,224,242,.35)}
+.bar span{background:light-dark(#d2dce8,#2d3f63)}
+.tag,.step,.fb,.up>li,.gcard,.tcol,.bank,textarea{border-color:var(--line)}
+.note,.live{color:var(--mute)}
+button.b.alt{border-width:1.5px}
+@supports not (color:light-dark(#000,#fff)){:root{--mute:#3d4860;--line:#c3cfdf;--ink:#0b1733}.bar span{background:#d2dce8}}
+/* ---- light design: always light, navy only as an accent ---- */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#0b1733;--mute:#3d4860;--line:#c3cfdf;--card:#f5f8fc;--co:#1f3f73;--warn:#b42318}
+body{background:#ffffff;color:#0b1733}
+.hero{color:#0b1733;border-bottom:1px solid #c3cfdf;background:
+ radial-gradient(900px 420px at 88% -10%,rgba(155,196,226,.55),transparent 62%),
+ repeating-linear-gradient(135deg,rgba(15,30,61,.025) 0 2px,transparent 2px 14px),
+ linear-gradient(180deg,#f2f8fd 0%,#e3eef8 100%)}
+.hero p.sub{color:#2a3550}
+.kicker{color:#1f3f73}
+.meta,.hint,.clock small{color:#3d4860}
+.qn{color:#1f3f73}
+.seg{background:#ffffff;border:1px solid #c3cfdf;box-shadow:0 1px 2px rgba(15,30,61,.06)}
+.seg button{color:#1f3f73}
+.seg button[aria-pressed=true]{background:#1f3f73;color:#ffffff;box-shadow:none}
+.chip{background:#ffffff;border-color:#b5c6db;color:#0b1733}
+.chip:hover{background:#eef5fb;border-color:#6f9fc4}
+.chip[aria-pressed=true]{background:#1f3f73;color:#ffffff;border-color:#1f3f73;box-shadow:0 4px 12px -4px rgba(15,30,61,.4)}
+.prompt{background:#ffffff;border:1px solid #c3cfdf;box-shadow:0 1px 2px rgba(15,30,61,.06),0 18px 40px -28px rgba(15,30,61,.35)}
+.rec{background:linear-gradient(180deg,#ffffff 0%,#eef5fb 100%);border:1px solid #c3cfdf;color:#0b1733;box-shadow:0 1px 2px rgba(15,30,61,.06),0 18px 40px -28px rgba(15,30,61,.35)}
+.wave i{background:linear-gradient(180deg,#9bc4e2,#1f3f73);opacity:.9}
+.hero button.b:not(.alt){background:#1f3f73;color:#ffffff;box-shadow:0 6px 16px -8px rgba(15,30,61,.6)}
+.hero button.b.alt,.rec button.b.alt,.hero a.b.alt,.rec a.b.alt{background:#ffffff;color:#1f3f73!important;border:1.5px solid #9fb3cc}
+.hero select{border:1px solid #c3cfdf}
+.bar span{background:#d2dce8}
+.bar span.f,:root[data-theme=dark] .bar span.f{background:linear-gradient(90deg,#1f3f73,#3d6aa8)!important}
+.scaf{background:linear-gradient(180deg,#eef4fa,#f7fafd)}
+.up mark{background:#d6e8f6}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.knight{position:absolute;right:max(3vw,10px);top:30px;width:min(380px,36vw);height:auto;color:#1f3f73;opacity:.08;pointer-events:none;z-index:0}
+@media(max-width:700px){.knight{opacity:.06;right:-60px}}
+
+[hidden]{display:none!important}
+/* ---- La Voz del Caballero ---- */
+.hero{overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.knight{position:absolute;right:max(2vw,8px);top:58px;width:min(400px,40vw);height:auto;color:#9bc4e2;opacity:.11;pointer-events:none;z-index:0}
+@media(max-width:700px){.knight{opacity:.06;right:-90px}}
+.brand{display:flex;align-items:center;gap:8px}
+.brand svg{width:18px;height:18px;color:#9bc4e2}
+.title-sub{font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:#cfe0f0;margin:8px 0 0}
+h1 .em{font-style:italic;color:#bcd8ee}
+.lvl-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px}
+.lvl-meta{font-size:14px;color:#b8cde3}
+.chip small{display:block;font-size:12px;opacity:.8;font-weight:500}
+.chip{text-align:left;line-height:1.25}
+.inc{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.inc li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:4px 10px;font-size:14px;color:#e6eef8}
+.enline{font-size:15px;color:#c9dbee;margin:0;font-style:italic}
+.qtext{font:600 clamp(20px,2.2vw,24px)/1.4 "Plus Jakarta Sans",system-ui,sans-serif;margin:0}
+.ptext{font-size:clamp(18px,1.9vw,21px);line-height:1.5}
+.small-b{padding:8px 12px!important;font-size:14px!important;min-height:40px!important}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.goal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:14px;border:1px solid var(--line);background:var(--bg)}
+.goal.ok{border-color:light-dark(#9bc4e2,#5f8fb8);background:light-dark(#e8f2fb,#16294f)}
+.goal i{font-style:normal;font-weight:700;color:var(--co)}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.tline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tline{grid-template-columns:minmax(0,1fr)}}
+.tcol{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(15,30,61,.05),0 12px 28px -22px rgba(15,30,61,.35)}
+.tcol h3{margin:0 0 2px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:20px}
+.tcol .tg{font-size:13px;color:var(--mute);margin:0 0 10px}
+.tstop{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px 8px 22px;border-radius:10px;position:relative;cursor:pointer;font:inherit}
+.tstop::before{content:"";position:absolute;left:7px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tstop::after{content:"";position:absolute;left:10px;top:24px;bottom:-8px;width:2px;background:var(--line)}
+.tstop:last-child::after{display:none}
+.tstop b{display:block;font-size:14px}
+.tstop span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.tstop.done::before{background:#6f9fc4}
+.tstop.now{background:light-dark(#e8f2fb,#16294f)}
+.tstop.now::before{background:#1f3f73;box-shadow:0 0 0 4px rgba(155,196,226,.45)}
+:root[data-theme=dark] .tstop.now::before{background:#9bc4e2}
+.tstop.later{opacity:.55}
+.tstop:hover{background:light-dark(#f1f6fb,#13223f)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:0 0 14px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--line)}
+.legend .l1::before{background:#6f9fc4}.legend .l2::before{background:#1f3f73;box-shadow:0 0 0 3px rgba(155,196,226,.5)}
+.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.gcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,30,61,.05),0 12px 28px -22px rgba(15,30,61,.35);display:flex;flex-direction:column;gap:10px}
+.gcard h3{margin:0}
+.gcard pre{margin:0;white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:260px;overflow:auto}
+.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.bank{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bank h3{margin:0 0 8px;font-size:16px}
+.bank .cn{margin-top:0}
+.tag.new{border-color:#6f9fc4;font-weight:600}
+.th .row{gap:8px}
+.stage{align-items:start}
+@media(min-width:701px){.stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(min-width:761px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1100px){textarea{min-height:300px}}
+a.b.alt{border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.hero a.b.alt,.rec a.b.alt{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04);color:#fff}
+button,a.b,.chip,.seg button,.mic{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#0f1e3d;--mute:#566178;--line:#dfe6ef;--card:#f5f8fc;--co:#1f3f73;--warn:#b42318}.bar span{background:#e2e9f2}.scaf{background:linear-gradient(180deg,#eef4fa,#f7fafd)}.up mark{background:#d6e8f6}.goal.ok{border-color:#9bc4e2;background:#e8f2fb}.tstop.now{background:#e8f2fb}.tstop:hover{background:#f1f6fb}}
+@media(max-width:1000px){.ir{grid-template-columns:minmax(0,1fr) 6.5em}.ir .bar{grid-column:1/-1;order:3}}
+.rb{padding-top:0}
+.rbw{display:grid;gap:10px}
+.rbh,.rbr{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.rbh div{font-size:13px;font-weight:700;color:var(--mute);padding:0 6px}
+.rbh div b{display:block;color:var(--co);font-size:15px}
+.rbn{padding:10px 6px}
+.rbn b{display:block;font-size:15px}
+.rbn span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.rbc{position:relative;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px 22px;font:14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
+.rbc:hover{border-color:#9bc4e2}
+.rbc[aria-pressed=true]{border:2px solid #1f3f73;background:light-dark(#e8f2fb,#16294f)}
+:root[data-theme=dark] .rbc[aria-pressed=true]{border-color:#9bc4e2}
+.rbc .gs{position:absolute;left:12px;bottom:5px;font-size:11.5px;font-weight:700;color:var(--co)}
+.rbc .lvtag{display:none}
+@media(max-width:760px){.rbh{display:none}.rbr{grid-template-columns:minmax(0,1fr)}.rbc .lvtag{display:block;font-size:12px;font-weight:700;color:var(--co);margin-bottom:2px}.rbr{border-top:1px solid var(--line);padding-top:8px}}
+@supports not (color:light-dark(#000,#fff)){.rbc[aria-pressed=true]{background:#e8f2fb}}
+.rec{gap:12px}
+.rec .wave{display:none}
+.status{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(155,196,226,.12);border:1px solid rgba(155,196,226,.25);font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;color:#dbe8f5}
+.status i{width:9px;height:9px;border-radius:50%;background:#9bc4e2}
+.rec.on .status{background:rgba(229,72,77,.16);border-color:rgba(255,138,128,.45);color:#fff}
+.rec.on .status i{background:#ff5b5b;animation:blink 1s steps(2) infinite}
+.rec.ready .status{background:rgba(155,196,226,.25);border-color:#9bc4e2;color:#fff}
+.rec.listening .status i{background:#bcd8ee;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.micwrap{position:relative;width:164px;height:164px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.micwrap .mic{position:relative;z-index:1}
+.rtrack{fill:none;stroke:rgba(155,196,226,.14);stroke-width:5}
+.rprog{fill:none;stroke:#9bc4e2;stroke-width:5;stroke-linecap:round;stroke-dasharray:465;stroke-dashoffset:465;transition:stroke-dashoffset 1s linear,stroke .3s}
+.rec.on .rprog{stroke:#ff7a72}
+.micwrap .mic{box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 -5px 12px rgba(15,30,61,.28),inset 0 2px 2px rgba(255,255,255,.6)}
+.rec.ready .micwrap .mic{animation:readyp 1.3s ease-out infinite}
+@keyframes readyp{0%{box-shadow:0 0 0 0 rgba(155,196,226,.6),0 14px 30px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 24px rgba(155,196,226,0),0 14px 30px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.rec.ready .micwrap .mic,.status i{animation:none!important}.rprog{transition:none}}
+/* ---- light design for La Voz ---- */
+.title-sub{color:#2a3550}
+.lvl-meta{color:#3d4860}
+h1 .em{color:#1f3f73}
+.enline{color:#3d4860}
+.inc li{background:#eef5fb;border:1px solid #c3cfdf;color:#0b1733}
+.inc li[lang=en]{color:#1f3f73!important;font-weight:700}
+.knight{color:#1f3f73;opacity:.08}
+.status{background:#eef5fb;border-color:#c3cfdf;color:#1f3f73}
+.status i{background:#6f9fc4}
+.rec.on .status{background:#fdecec;border-color:#f0aaa5;color:#8a1c17}
+.rec.on .status i{background:#d93025}
+.rec.ready .status{background:#e3eef8;border-color:#6f9fc4;color:#0b1733}
+.rtrack{stroke:rgba(31,63,115,.14)}
+.rprog{stroke:#1f3f73}
+.rec.on .rprog{stroke:#d93025}
+.brand svg{color:#9bc4e2}
+.tstop.later{opacity:1}.tstop.later b{color:#4a5570;font-weight:600}.tstop.later span{color:#56607a}
+.top .wrap{flex-wrap:wrap;gap:10px}
+.vtabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:3px}
+.vtabs button{font:inherit;font-size:.92rem;font-weight:600;color:#fff;background:transparent;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;min-height:36px}
+.vtabs button[aria-selected="true"]{background:#fff;color:#1f3f73}
+.vtabs button:focus-visible{outline:2px solid #9bc4e2;outline-offset:2px}
+body[data-view="practice"] #timeline{display:none}
+body[data-view="tl"] section.band:not(#timeline){display:none!important}
+body[data-view="tl"] #timeline{padding-top:36px;min-height:70vh}
+h1,h2{letter-spacing:-.025em;font-weight:800}h1 .em{font-weight:800}.clock{font-weight:800;letter-spacing:-.02em}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-view="practice">
+
+<header class="top"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 21v-3c-1.2-.8-2-2.4-2-4.4V9.5C5 5.4 8.1 3 12 3s7 2.4 7 6.5v4.1c0 2-.8 3.6-2 4.4v3z"/></svg><span><b>Prospect High School</b> · World Languages</span></span><nav class="vtabs" role="tablist" aria-label="Pages"><button type="button" role="tab" data-view="practice" aria-selected="true">Practice</button><button type="button" role="tab" data-view="tl" aria-selected="false">Grammar timeline</button></nav></div></header>
+
+<section class="band hero">
+ <svg class="knight" viewBox="0 0 320 400" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+  <path transform="translate(352 0) scale(-1 1)" d="M168 78C150 30 96 6 30 14c40 10 70 28 86 52-30-18-70-22-104-10 40 4 74 18 92 40-26-10-58-8-82 6 44-2 76 10 96 30z"/>
+  <path d="M176 64c-6 0-10 4-10 10v10c-48 8-82 50-82 112 0 22 4 42 10 58l-18 14c-8 6-8 18 0 24l24 18c8 26 26 46 50 56v18h120v-22c22-18 36-46 36-80V178c0-64-46-108-120-114V74c0-6-4-10-10-10zM96 246l132-12v12l-132 12zM100 222l140-14v10l-140 14zM150 270a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm22-2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm22-2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-44 26a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm22-2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm22-2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM176 98c50 8 84 42 88 94h-10c-4-46-34-76-78-84z"/>
+  <path d="M136 376h150c8 0 14 6 14 14v8H122v-8c0-8 6-14 14-14z"/>
+</svg>
+ <div class="wrap">
+  <div class="lvl-row"><div class="seg" id="levels" role="group" aria-label="Level"></div><div class="seg" id="modes" role="group" aria-label="Mode"></div></div>
+  <h1>La Voz del <span class="em">Caballero</span></h1>
+  <p class="title-sub" id="sub"></p>
+  <p class="lvl-meta" id="lvlMeta"></p>
+  <div class="chips" id="chips" role="group" aria-label="Units"></div>
+  <div class="stage">
+   <div class="prompt">
+    <div class="meta"><span id="pUnit"></span><span id="pTime"></span><span id="pPrep"></span></div>
+    <p class="qn" id="qn" hidden></p>
+    <p class="ptext" id="pText" lang="es"></p>
+    <p class="enline" id="pEn"></p>
+    <ul class="inc" id="inc" lang="es"></ul>
+    <div class="row">
+     <button class="b alt small-b" id="toggleEn" type="button" style="color:#fff">Show English</button>
+     <button class="b alt small-b" id="prep" type="button" style="color:#fff">Start prep time</button>
+     <button class="b small-b" id="listen" type="button" hidden>▶ Listen to the question</button>
+     <button class="b alt small-b" id="hint" type="button" style="color:#fff" hidden>Show the question</button>
+     <button class="b alt small-b" id="prevQ" type="button" style="color:#fff" hidden>← Back</button>
+     <button class="b alt small-b" id="nextQ" type="button" style="color:#fff" hidden>Next question →</button>
+    </div>
+    <p class="hint" id="prepOut" style="margin:0"></p>
+   </div>
+   <div class="rec" id="rec">
+    <div class="wave" aria-hidden="true" id="wave"></div>
+    <p class="status" id="status"><i></i><span>Ready</span></p>
+    <div class="micwrap"><svg class="ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74" class="rtrack"/><circle cx="80" cy="80" r="74" class="rprog" id="rprog"/></svg>
+    <button class="mic" id="mic" type="button" aria-label="Start speaking">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    </div>
+    <div class="clock"><span id="clk">0:00</span> <small id="goal"></small></div>
+    <div class="row" style="justify-content:center"><button class="b alt small-b" id="redo" type="button" style="color:#fff" hidden>↺ Redo this answer</button><button class="b alt small-b" id="restart" type="button" style="color:#fff">↺ Start over</button></div>
+    <div class="pb" id="pb" hidden><p class="hint" style="margin:0">Your recording (stays on this device)</p><audio id="playback" controls></audio><a class="b alt" id="dlRec" style="color:#fff">⤓ Download recording</a></div>
+    <p class="hint" id="micHint">Connecting the microphone… If it doesn’t work, type your answer below.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <div class="th"><h2>Your transcript</h2><div class="row"><button class="b alt" id="copyTx" type="button">⧉ Copy</button><button class="b alt" id="clear" type="button">✕ Clear</button><a class="b alt" id="toDoc" href="https://docs.new" target="_blank" rel="noopener">⧉ Copy to a new Google Doc ↗</a></div></div>
+   <p class="live" id="live"></p>
+   <textarea id="tx" aria-label="Transcript" lang="es" placeholder="Speak into the mic or type your answer here."></textarea>
+   <p class="note" id="sampleNote">Made-up sample answer, so you can see how the feedback works.</p>
+   <div class="row" style="margin-top:10px"><button class="b co" id="analyze" type="button">Check my speaking</button><button class="b alt" id="save" type="button">Save to my portfolio</button></div>
+   <p class="note" style="margin-top:12px" id="txNote"></p>
+  </div>
+  <div class="fb">
+   <h2>Feedback</h2>
+   <div class="ans" id="ans" hidden></div>
+   <div class="big" id="big"></div>
+   <div class="ind" id="ind"></div>
+   <div id="detail"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band rb" id="rubric">
+ <div class="wrap">
+  <h2>Self-check rubric</h2>
+  <p class="note" style="margin-top:0;max-width:74ch" id="rbIntro"></p>
+  <div class="rbw" id="rbGrid"></div>
+  <p class="note" id="rbSum" style="margin-top:12px"></p>
+  <p class="note" style="margin:6px 0 0">Based on the ACTFL Proficiency Guidelines (2024) and ACTFL Performance Descriptors; each row also shows the AP scoring row it prepares you for. Practice only, not a grade.</p>
+ </div>
+</section>
+
+<section class="band lv" id="lvBand" hidden>
+ <div class="wrap">
+  <h2>Your next steps</h2>
+  <p class="note" style="margin-top:0;max-width:70ch">Ideas that fit your level. Pick one or two, then re-record.</p>
+  <div id="lvList"></div>
+ </div>
+</section>
+
+<section class="band scaf">
+ <div class="wrap">
+  <h2 id="scafH">How to build your presentation</h2>
+  <div class="steps" id="steps"></div>
+  <div class="banks">
+   <div class="bank"><h3>Sentence starters for this unit</h3><div class="cn" id="starters" lang="es"></div></div>
+   <div class="bank"><h3>Linking words for your level</h3><p class="note" style="margin:0 0 8px">Outlined words are new at this level.</p><div class="cn" id="conn" lang="es"></div></div>
+   <div class="bank"><h3>Unit vocabulary</h3><div class="cn" id="vocab" lang="es"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="timeline">
+ <div class="wrap">
+  <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 6px">Grammar timeline</h1>
+  <p class="note" style="margin-top:0;max-width:72ch">What you learn in each unit, Spanish 1 through 4. Use the grammar from your unit and everything before it. Click any unit to go practice it.</p>
+  <div class="legend"><span class="l1">Already learned: use it!</span><span class="l2">You are here</span><span>Coming later</span></div>
+  <div class="tline" id="tline"></div>
+ </div>
+</section>
+
+<section class="band scaf">
+ <div class="wrap">
+  <h2>Get feedback from Gemini <span class="zone">AI Collaboration</span></h2>
+  <p class="note" style="margin-top:0;max-width:72ch">Pick the prompt that matches what you practiced. “Copy with my answer” fills in your level, unit and transcript for you. Open Gemini, paste, and read the tips. Gemini gives tips, not a grade.</p>
+  <div class="gp">
+   <div class="gcard"><h3>Presentational speaking</h3><p class="note" style="margin:0">For presentations: you speak, nobody interrupts.</p><pre id="gpPres"></pre><div class="row"><button class="b co" id="gCopyPres" type="button">Copy with my answer</button><button class="b alt" id="gCopyPresBlank" type="button">Copy blank prompt</button></div></div>
+   <div class="gcard"><h3>Interpersonal speaking</h3><p class="note" style="margin:0">For conversations: you answer questions and keep the talk going.</p><pre id="gpInt"></pre><div class="row"><button class="b co" id="gCopyInt" type="button">Copy with my answers</button><button class="b alt" id="gCopyIntBlank" type="button">Copy blank prompt</button></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><a class="b alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini ↗</a></div>
+  <div id="claudeBox" hidden style="margin-top:18px"><h3>Teacher preview</h3><button class="b alt" id="askAI" type="button">See sample AI feedback</button><div class="ai" id="aiOut" style="margin-top:12px"></div></div>
+ </div>
+</section>
+
+<section class="band log">
+ <div class="wrap">
+  <h2>My practice portfolio</h2>
+  <p class="note" style="margin-top:0">Saved attempts stay on this device. To get credit for your practice, copy or download your log and submit it in Schoology with your recording.</p>
+  <div class="row" style="margin-bottom:14px"><button class="b alt" id="copyLog" type="button">Copy log</button><button class="b alt" id="dlLog" type="button" hidden>Download log (.txt)</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Practice</th><th>Time</th><th>Words</th><th>Results</th><th></th></tr></thead><tbody id="logBody"></tbody></table></div>
+  <p class="note" id="logEmpty">No saved attempts yet.</p>
+ </div>
+</section>
+
+<footer class="foot"><div class="wrap"><span><b>Prospect High School</b> World Languages · Mount Prospect, Illinois</span><span>A classroom practice tool aligned to the PHS Spanish scope and sequence. Practice only, not a grade.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== LEVELS ===== */
+const LEVELS=[
+ {id:1,name:"Español 1",book:"Reporteros 1",target:"Novice High",wps:1.0,conv:10,ansWords:6,trans:2,transC:1,vocab:3,
+  steps:[["Greeting","Say hello and your name."],["Fact 1","Share one fact in a full sentence."],["Fact 2","Share another fact. Add “y” or “también.”"],["Fact 3","Add a detail with “porque” or “por ejemplo.”"],["Goodbye","End with “Eso es todo. ¡Gracias!”"]],
+  qa:[["Answer","Answer in a full sentence, not one word."],["Add one more detail","Use “y,” “también” or “porque.”"],["Ask back","Keep it going: “¿Y tú?”"]]},
+ {id:2,name:"Español 2",book:"Reporteros 1",from:"Novice Mid",target:"Intermediate Low",wps:1.3,conv:15,ansWords:12,trans:4,transC:2,vocab:5,
+  steps:[["Opening","Say what you will talk about."],["Details in order","Use sequence words: primero, luego, después."],["Explain","Give a reason with “porque” or “por eso.”"],["Your opinion","Say what you think and why."],["Closing","Wrap up: “Para terminar…”"]],
+  qa:[["Answer","Answer with two or three sentences."],["Explain","Add a reason or an example."],["Ask back","Ask a follow-up question."]]},
+ {id:3,name:"Español 3 / 3H",book:"Reporteros 2",from:"Intermediate Low",target:"Intermediate Mid",wps:1.5,conv:20,ansWords:20,trans:6,transC:3,vocab:6,
+  steps:[["Introduction","Name the topic and preview your three points."],["Point 1","Explain it with a detail."],["Point 2","Give an example. Use past or future when it fits."],["Point 3","Add a cultural product or practice."],["Conclusion","Connect your points: “Para concluir…”"]],
+  qa:[["Answer directly","Say your answer in the first sentence."],["Explain and give an example","Use a linking word and a specific example."],["Use the right time frame","Past, present or future: match the question."],["Keep it going","Ask a follow-up question."]]},
+ {id:4,name:"Español 4",book:"College Intermediate Spanish",target:"Intermediate High",wps:1.7,conv:30,ansWords:35,trans:8,transC:4,vocab:8,
+  steps:[["Introduction","State your topic and three main ideas."],["Idea 1","Develop it with details and examples."],["Idea 2","Link a cultural product or practice to the perspective behind it."],["Idea 3","Compare with your own community."],["Conclusion","Summarize and leave a final thought: “En definitiva…”"]],
+  qa:[["Answer directly","Answer in your first sentence."],["Develop","Explain, give an example, and compare."],["Show range","Use different time frames and the subjunctive when it fits."],["Keep it going","React and ask a follow-up question."]]}
+];
+
+/* transitions and organization phrases, added level by level (cumulative) */
+const TRANS={1:["pero","también","porque","por ejemplo","primero","luego","después","finalmente","en mi opinión"],
+ 2:["además","entonces","por eso","más tarde","antes de","después de","mientras","por último","al principio","al final","a veces"],
+ 3:["sin embargo","por lo tanto","en cambio","por otro lado","aunque","mientras que","en primer lugar","en segundo lugar","de hecho","ya que","de repente","para concluir","en conclusión"],
+ 4:["no obstante","por consiguiente","a pesar de","puesto que","dado que","en cuanto a","a diferencia de","al igual que","asimismo","es decir","por un lado","en resumen","en definitiva"]};
+const OPEN={1:["hola","me llamo","voy a hablar","hoy"],2:["en esta presentación","les voy a presentar","quiero presentar","quiero hablar"],3:["en primer lugar","hoy vamos a presentar","hoy les presento"],4:["hoy voy a explicar","el tema de mi presentación","me gustaría hablar"]};
+const CLOSE={1:["gracias","eso es todo","adiós","finalmente"],2:["para terminar","por último","en fin"],3:["para concluir","en conclusión"],4:["en resumen","en definitiva","para resumir"]};
+
+/* ===== GRAMMAR (timeline order follows the PHS scope & sequence) ===== */
+const G={
+ ser:{n:"ser (soy, es, son)",ex:"Soy de Illinois.",re:/\b(soy|eres|es|somos|son)\b/},
+ tener:{n:"tener (tengo, tiene)",ex:"Tengo quince años.",re:/\b(tengo|tienes|tiene|tenemos|tienen)\b/},
+ llamarse:{n:"llamarse (me llamo)",ex:"Me llamo Alex.",re:/\b(me llamo|te llamas|se llama|se llaman)\b/},
+ articles:{n:"articles (el, la, un, una)",ex:"Hay una biblioteca y un parque.",re:/\b(el|la|los|las|un|una|unos|unas)\b/},
+ present:{n:"present tense -ar/-er/-ir",ex:"Estudio, como y vivo en…",re:/\b(habl|estudi|trabaj|escuch|bail|cant|nad|tom|mir|llev|practic|camin|compr|beb|corr|aprend|comprend|viv|escrib|abr|compart|asist|recib|necesit|visit|cocin|dibuj|descans|lleg|ayud|us|le)(o|as|a|amos|an|es|e|emos|en|imos)\b/},
+ cause:{n:"giving reasons (porque)",ex:"Estudio español porque es útil.",re:/\bporque\b/},
+ gustar:{n:"gustar (me gusta, le gusta)",ex:"Me gusta bailar. A mi amiga le gustan los perros.",re:/\b(me|te|le|nos|les)\s+(gusta|gustan|encanta|encantan)\b/},
+ adjectives:{n:"describing words that match (alto, alta)",ex:"Mi amiga es alta y simpática.",re:/\b(alto|alta|altos|altas|bajo|baja|bajos|bajas|simpático|simpática|simpáticos|simpáticas|divertido|divertida|divertidos|divertidas|serio|seria|perezoso|perezosa|trabajador|trabajadora|trabajadores|inteligente|inteligentes|guapo|guapa|bonito|bonita|rubio|rubia|moreno|morena|joven|jóvenes|mayor|tímido|tímida|amable|amables|activo|activa|creativo|creativa|generoso|generosa|cómico|cómica|grande|grandes|pequeño|pequeña|nuevo|nueva|viejo|vieja)\b/},
+ quantifiers:{n:"muy, mucho, un poco",ex:"Es muy divertido y un poco serio.",re:/\b(muy|mucho|mucha|muchos|muchas|un poco|bastante|poco|poca|demasiado)\b/},
+ hacer4:{n:"hacer, salir, ver, jugar",ex:"Juego al fútbol y salgo con mis amigos.",re:/\b(hago|haces|hace|hacemos|hacen|salgo|sales|sale|salimos|salen|veo|ves|vemos|ven|juego|juegas|juega|jugamos|juegan)\b/},
+ possessive:{n:"possessives (mi, tu, su, nuestro)",ex:"Mi hermana y nuestros abuelos…",re:/\b(mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras)\b/},
+ time:{n:"telling time",ex:"Mi primera clase es a las ocho.",re:/\b(es la una|son las|a la una|a las|de la mañana|de la tarde|de la noche|y media|y cuarto|menos cuarto)\b/},
+ stem:{n:"stem-changing verbs (quiero, puedo, prefiero)",ex:"Prefiero el arte, pero quiero aprender ciencias.",re:/\b(empiezo|empiezas|empieza|empiezan|entiendo|entiendes|entiende|entienden|pienso|piensas|piensa|piensan|prefiero|prefieres|prefiere|prefieren|quiero|quieres|quiere|quieren|puedo|puedes|puede|pueden|duermo|duermes|duerme|duermen|juego|juega|almuerzo|almuerza|vuelvo|vuelve|pido|pide)\b/},
+ estar:{n:"estar (estoy, está)",ex:"Hoy estoy cansado.",re:/\b(estoy|estás|está|estamos|están)\b/},
+ serEstar:{n:"ser vs. estar",ex:"Soy simpático, pero hoy estoy nervioso.",both:["ser","estar"]},
+ hay:{n:"hay (there is / there are)",ex:"En mi casa hay tres dormitorios.",re:/\bhay\b/},
+ prepPlace:{n:"location words (al lado de, cerca de)",ex:"La lámpara está al lado de la cama.",re:/\b(al lado de|cerca de|lejos de|encima de|debajo de|delante de|detrás de|enfrente de|a la derecha de|a la izquierda de|dentro de|entre)\b/},
+ tenerQue:{n:"tener que + verb",ex:"Tengo que sacar la basura.",re:/\b(tengo|tienes|tiene|tenemos|tienen) que \S+(ar|er|ir)\b/},
+ freq:{n:"how often (siempre, nunca, a veces)",ex:"Siempre hago mi cama, pero nunca cocino.",re:/\b(siempre|nunca|a veces|todos los días|a menudo|casi nunca|casi siempre|normalmente|generalmente|de vez en cuando|una vez a la semana|dos veces)\b/},
+ yoIrreg:{n:"irregular yo forms (hago, pongo)",ex:"Pongo la mesa y hago la cama.",re:/\b(hago|pongo|salgo|traigo|digo|vengo)\b/},
+ reflexive:{n:"reflexive verbs (me levanto)",ex:"Me levanto a las seis y me ducho.",re:/\b(me|te|se|nos)\s+(levant|duch|lav|cepill|vist|acuest|despiert|pein|maquill|afeit|sient|bañ|relaj|divier|qued|preocup|llev|pele|reconcili|enamor|mud|aloj)\S*|\b\S+(arme|erme|irme|arse|erse|irse|arte|erte|irte|arnos|ernos|irnos)\b/},
+ ir:{n:"ir (voy, va)",ex:"Voy al gimnasio después de clase.",re:/\b(voy|vas|va|vamos|van)\b/},
+ progressive:{n:"present progressive (estoy leyendo)",ex:"Estoy leyendo un libro muy bueno.",re:/\b(estoy|estás|está|estamos|están)\s+\S+(ando|iendo|yendo)\b/},
+ irA:{n:"ir a + verb (voy a viajar)",ex:"Este sábado voy a ver una película.",re:/\b(voy|vas|va|vamos|van) a \S+(ar|er|ir)\b/},
+ quantity:{n:"quantity words (mucho, poco, demasiado)",ex:"Tiene mucha cebolla y poco ají.",re:/\b(mucho|mucha|muchos|muchas|poco|poca|pocos|pocas|demasiado|demasiada|demasiados|demasiadas|bastante|bastantes|suficiente)\b/},
+ preterite:{n:"preterite (comí, fui)",ex:"Ayer comí arroz con pollo.",tense:"Pretérito",extra:/\b(fui|fue|fuimos|fueron|hice|hizo|tuve|tuvo|estuve|estuvo|pude|pudo|di|dio|vi|vio)\b/},
+ irregPret:{n:"irregular preterite (fui, tuve, hice)",ex:"Fui a Chicago y tuve un día increíble.",re:/\b(fui|fue|fuimos|fueron|hice|hizo|hicimos|hicieron|tuve|tuvo|tuvimos|tuvieron|estuve|estuvo|pude|pudo|puse|puso|dije|dijo|vine|vino|quise|supe|di|dio|vi|vio|traje|trajo)\b/},
+ imperfect:{n:"imperfect (era, tenía, jugaba)",ex:"De niño, era tímido y jugaba con legos.",tense:"Imperfecto"},
+ pretImp:{n:"preterite vs. imperfect",ex:"Llovía cuando llegamos.",both:["preterite","imperfect"]},
+ salirVenir:{n:"salir, venir",ex:"Salgo con mis amigos y vienen a mi casa.",re:/\b(salgo|sales|sale|salimos|salen|vengo|vienes|viene|venimos|vienen)\b/},
+ prepPron:{n:"pronouns after prepositions (conmigo, para ti)",ex:"¿Quieres salir conmigo? Es para ti.",re:/\b(para|con|sin|de|por|entre)\s+(mí|ti|él|ella|nosotros|nosotras|ellos|ellas|usted|ustedes)\b|\b(conmigo|contigo)\b/},
+ oblig:{n:"rules (hay que, se debe, está prohibido)",ex:"Hay que reciclar y no se puede gritar.",re:/\b(hay que|se debe|se deben|debemos|debes|tienes que|tenemos que|se puede|se pueden|no se puede|está prohibido|están prohibidos|se prohíbe|se permite|es obligatorio)\b/},
+ seImpers:{n:"impersonal se (se recicla, se habla)",ex:"En mi colegio se recicla el papel.",re:/\bse\s+(puede|pueden|debe|deben|habla|hablan|vende|venden|prohíbe|permite|necesita|necesitan|recicla|reciclan|usa|usan|come|comen|hace|hacen|vive|celebra|celebran|dice|separa|separan|respeta|comparte|ayuda)\b/},
+ objPron:{n:"object pronouns (lo, la, le, les)",ex:"Mi vecina es mayor y la ayudo con las compras.",re:/\b(lo|la|los|las|le|les|se lo|se la)\s+(ayud|doy|da|dan|dig|dic|visit|llam|compr|veo|ve|vi|trai|traj|regal|prest|explic|recomiend|recomend|pid|ped|cuid|escuch|salud|invit|conoc|quier|necesit|recicl|tir|separ|uso|usa|llev|pong|pon|hag|hac|hic|mand|envi|enseñ|lav|limpi|guard|devuelv)\S*|\b\S+(rlo|rla|rlos|rlas|rle|rles|ndolo|ndola)\b/},
+ conocerSaber:{n:"conocer vs. saber",ex:"Conozco Buenos Aires y sé bailar tango.",re:/\b(conozco|conoces|conoce|conocemos|conocen|conoceré|sé|sabes|sabe|sabemos|saben)\b/},
+ superl:{n:"superlatives (el más…, -ísimo)",ex:"Es el lugar más impresionante del país.",re:/\b(el|la|los|las)\s+(más|menos)\s+\S+|\b\S+ísim(o|a|os|as)\b|\b(el|la|los|las)\s+(mejor|mejores|peor|peores)\b/},
+ future:{n:"future tense (viajaré, será)",ex:"El próximo verano viajaré a la Patagonia.",tense:"Futuro"},
+ pretSIH:{n:"preterite of ser, ir, hacer (fue, fui, hice)",ex:"Fue un viaje increíble: fui a Mendoza e hice una excursión.",re:/\b(fui|fue|fuimos|fueron|hice|hizo|hicimos|hicieron)\b/},
+ pretStem:{n:"preterite stem-changers (pidió, durmió)",ex:"Mi hermano pidió empanadas y durmió en el bus.",re:/\b(pidió|pidieron|sirvió|sirvieron|durmió|durmieron|prefirió|prefirieron|sintió|sintieron|murió|murieron|siguió|siguieron|repitió|divirtió|divirtieron|vistió|consiguió)\b/},
+ conditional:{n:"conditional (haría, sería)",ex:"En su situación, yo protestaría.",tense:"Condicional"},
+ gustarLike:{n:"verbs like gustar (me molesta, me importa)",ex:"Me molesta la mentira y me importa la confianza.",re:/\b(me|te|le|nos|les)\s+(encanta|encantan|interesa|interesan|importa|importan|molesta|molestan|preocupa|preocupan|fascina|fascinan|aburre|aburren|parece|parecen|falta|faltan|queda|quedan|duele|duelen)\b/},
+ subjNoun:{n:"subjunctive after wishes & advice (es necesario que…)",ex:"Es necesario que el gobierno proteja a los trabajadores.",re:/\b(quiero|quiere|queremos|quieren|espero|esperamos|es importante|es necesario|es fundamental|es esencial|recomiendo|recomendamos|sugiero|dudo|no creo|me alegra|es triste|prefiero|pido|pedimos|es mejor|ojalá)\s+que\b|\bojalá\b/},
+ commands:{n:"commands (visiten, prueba, no olvides)",ex:"¡Visiten Costa Rica y prueben el gallo pinto!",re:/\b(visita|visite|visiten|prueba|pruebe|prueben|lleva|lleve|lleven|vayan|no olvides|no olvide|no olviden|no se pierdan|no te pierdas|hagamos|visitemos|comamos|viajemos|recuerda|recuerde|recuerden|ven|vengan|disfruten|disfruta|reserven|reserva|apoyen|apoya|escuchen)\b/},
+ porPara:{n:"por vs. para",ex:"Trabajan por poco dinero para ayudar a su familia.",both2:[/\bpor\b/,/\bpara\b/]},
+ subjAdj:{n:"subjunctive to describe what you're looking for",ex:"Buscamos un hotel que tenga piscina.",re:/\b(busco|buscamos|buscan|necesito|necesitamos|necesitan|quiero un|quiero una|queremos un|queremos una|no hay nadie|no hay nada|no conozco a nadie)\b[^.]{0,50}\bque\s+\S+/},
+ subjAdv:{n:"subjunctive after cuando, para que, antes de que",ex:"Cuando lleguen, irán a la playa para que descansen.",re:/\b(para que|antes de que|a menos que|sin que|hasta que|tan pronto como|en cuanto|con tal de que|después de que|cuando (llegue|lleguen|llegues|termine|terminen|termines|tenga|tengan|vaya|vayan|sea|esté|estén|pueda|puedan))\b/},
+ presPerf:{n:"present perfect (he aprendido)",ex:"Esta película me ha hecho pensar.",tense:"Pretérito perfecto"},
+ pastPerf:{n:"past perfect (había pasado)",ex:"Cuando empezó la película, ya habían desaparecido miles de personas.",tense:"Pluscuamperfecto"},
+ pastSubj:{n:"past subjunctive & si clauses (si pudiera…)",ex:"Si pudiera pintar un mural, representaría a mi comunidad.",tense:"Imperfecto de subjuntivo"}
+};
+
+/* ===== TOPICS (from the PHS 2026-27 scope & sequence) ===== */
+const TOPICS=[
+/* ---------- ESPAÑOL 1 ---------- */
+{id:"e1-1",lv:1,unit:"Unidad 1 · Lección 1",pais:"Estados Unidos",title:"Todo sobre mí",secs:30,prep:60,
+ p:"Preséntate. Di cómo te llamas, de dónde eres, cuántos años tienes y cuándo es tu cumpleaños. ¿Cuál es tu día favorito? ¿Qué tiempo hace hoy?",
+ en:"Introduce yourself: your name, where you are from, your age and your birthday. What is your favorite day? What is the weather like today?",
+ inc:["Me llamo…","Soy de…","Tengo … años.","Mi cumpleaños es el … de …","Hoy hace…"],
+ q:["¡Hola! ¿Cómo te llamas?","¿De dónde eres?","¿Cuántos años tienes?","¿Cuándo es tu cumpleaños?"],
+ g:["ser","tener","llamarse"],
+ v:["hola","buenos días","buenas tardes","me llamo","mucho gusto","años","cumpleaños","lunes","martes","miércoles","jueves","viernes","sábado","domingo","enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre","primavera","verano","otoño","invierno","hace calor","hace frío","hace sol","llueve","nieva","estudiante"]},
+{id:"e1-2",lv:1,unit:"Unidad 1 · Lección 2",pais:"Estados Unidos",title:"¿Hablas español?",secs:30,prep:60,
+ p:"Habla de ti y de tu comunidad. ¿Cuál es tu nacionalidad? ¿Qué idiomas hablas? ¿Dónde estudias, comes y practicas deportes en tu comunidad?",
+ en:"Talk about yourself and your community: your nationality, the languages you speak, and where you study, eat and play sports.",
+ inc:["Soy estadounidense / mexicano / mexicana…","Hablo inglés y un poco de…","Estudio en…","Como en…","Practico deportes en…"],
+ q:["¿Cuál es tu nacionalidad?","¿Qué idiomas hablas?","¿Dónde comes los sábados?","¿Por qué estudias español?"],
+ g:["present","cause","articles"],
+ v:["estadounidense","mexicano","mexicana","puertorriqueño","puertorriqueña","colombiano","colombiana","español","española","inglés","francés","chino","árabe","alemán","italiano","biblioteca","escuela","colegio","parque","restaurante","tienda","cine","gimnasio","piscina","centro comercial","comunidad","pantalla","aplicación"]},
+{id:"e1-3",lv:1,unit:"Unidad 2 · Lección 1",pais:"Puerto Rico",title:"Somos así",secs:45,prep:60,
+ p:"Describe a una persona importante para ti. ¿Cómo es físicamente? ¿Cómo es su personalidad? ¿Qué le gusta hacer? Y a ti, ¿qué te gusta hacer?",
+ en:"Describe someone important to you: what they look like, their personality and what they like to do. Then say what you like to do.",
+ inc:["Mi amigo / Mi amiga se llama…","Es alto / alta, … y …","Le gusta…","No le gusta…","A mí me gusta…"],
+ q:["¿Qué te gusta hacer los fines de semana?","¿Qué tipo de música te gusta?","¿Cómo eres tú?","¿Tienes una mascota? ¿Cómo es?"],
+ g:["gustar","adjectives","quantifiers","hacer4"],
+ v:["alto","alta","bajo","baja","simpático","simpática","divertido","divertida","inteligente","trabajador","trabajadora","perezoso","perezosa","serio","seria","pelo","ojos","rubio","moreno","castaño","música","reguetón","salsa","perro","gato","mascota","deportes","bailar","cantar","nadar","videojuegos","fines de semana"]},
+{id:"e1-4",lv:1,unit:"Unidad 2 · Lección 2",pais:"Puerto Rico",title:"Mi gente",secs:45,prep:60,
+ p:"Presenta a tu familia (real o imaginaria). ¿Quiénes son? ¿Cómo son? ¿Qué les gusta hacer?",
+ en:"Introduce your family (real or imaginary): who they are, what they are like, and what they like to do.",
+ inc:["En mi familia hay…","Mi madre / Mi padre se llama…","Mis hermanos son…","Nuestro perro…","A mi familia le gusta…"],
+ q:["¿Cuántas personas hay en tu familia?","¿Cómo es tu hermano, tu hermana o tu primo?","¿Quién es tu pariente favorito? ¿Por qué?","¿De qué color son tus ojos y tu pelo?"],
+ g:["possessive","adjectives","tener","gustar"],
+ v:["madre","padre","mamá","papá","hermano","hermana","hermanos","abuelo","abuela","abuelos","tío","tía","primo","prima","hijo","hija","padrastro","madrastra","pariente","familia","ojos","pelo","nariz","boca","brazos","manos","joven","mayor"]},
+{id:"e1-5",lv:1,unit:"Unidad 4 · Lección 1",pais:"Colombia",title:"¿Cómo es tu colegio?",secs:60,prep:60,
+ p:"Describe un día típico en tu colegio. ¿Qué clases tienes y a qué hora? ¿Qué clase prefieres y por qué? ¿Qué ropa llevas? ¿Cómo estás normalmente en el colegio? ¿En qué es diferente un colegio en Colombia?",
+ en:"Describe a typical school day: your classes and their times, which class you prefer and why, what you wear, how you usually feel at school, and one difference with a school in Colombia.",
+ inc:["Mi primera clase es … a las…","Prefiero… porque…","Llevo…","Normalmente estoy…","En Colombia, los estudiantes llevan uniforme…"],
+ q:["¿A qué hora empieza tu primera clase?","¿Qué clase prefieres y por qué?","¿Qué ropa llevas al colegio?","¿Cómo estás hoy? ¿Por qué?"],
+ g:["time","stem","estar","serEstar"],
+ v:["matemáticas","ciencias","historia","inglés","arte","educación física","música","horario","clase","examen","tarea","cafetería","biblioteca","uniforme","camiseta","pantalones","zapatos","sudadera","falda","cansado","cansada","contento","contenta","nervioso","nerviosa","aburrido","aburrida","estresado","estresada"]},
+{id:"e1-6",lv:1,unit:"Lectura",pais:"Chile",title:"Casi se muere",secs:60,prep:60,
+ p:"Resume el libro «Casi se muere». ¿Quiénes son los personajes y cómo son? ¿Qué pasa en el cuento? ¿Qué aprendes sobre la cultura chilena?",
+ en:"Summarize the reader Casi se muere: who the characters are and what they are like, what happens, and what you learn about Chilean culture.",
+ inc:["El personaje principal se llama…","Es … y …","En el cuento, …","Al final, …","En Chile, …"],
+ q:["¿Quién es tu personaje favorito? ¿Cómo es?","¿Dónde pasa el cuento?","¿Qué problema tiene el personaje principal?","¿Qué te gusta del cuento?"],
+ g:["present","adjectives","serEstar","gustar"],
+ v:["personaje","cuento","libro","capítulo","problema","al final","al principio","Chile","chileno","chilena","cultura","valiente","preocupado","preocupada","triste","feliz","familia","amigo","amiga"]},
+
+/* ---------- ESPAÑOL 2 ---------- */
+{id:"e2-1",lv:2,unit:"Lección preliminar",pais:"Mundo hispano",title:"¡Hola de nuevo!",secs:60,prep:60,
+ p:"Preséntate a un nuevo compañero de clase. Habla de tus clases, tus pasatiempos, lo que te gusta y lo que no te gusta, y de tu familia o tus amigos. Menciona también a una persona famosa hispanohablante que admiras y explica por qué.",
+ en:"Introduce yourself to a new classmate: classes, hobbies, likes and dislikes, family or friends. Mention a famous Spanish speaker you admire and why.",
+ inc:["Me llamo… y estoy en el grado…","Mis pasatiempos son…","Me encanta… pero no me gusta…","Mi mejor amigo / amiga es…","Admiro a… porque…"],
+ q:["¿Qué haces en tu tiempo libre?","¿Cuál es tu clase favorita este año y por qué?","¿Qué persona famosa hispanohablante admiras?","¿Cómo es tu mejor amigo o amiga?"],
+ g:["present","stem","gustar","serEstar"],
+ v:["pasatiempos","tiempo libre","deportes","leer","dibujar","cocinar","videojuegos","redes sociales","admirar","admiro","famoso","famosa","cantante","actor","actriz","futbolista","artista","clase favorita","compañero","compañera"]},
+{id:"e2-2",lv:2,unit:"Unidad 3 · Lección 1",pais:"México",title:"Mi casa es tu casa",secs:60,prep:60,
+ p:"Describe tu casa o tu dormitorio ideal. ¿Qué cuartos hay? ¿Qué muebles hay y dónde están? ¿De qué colores son? ¿Cómo refleja tu casa tu cultura o tu personalidad?",
+ en:"Describe your home or ideal bedroom: the rooms, the furniture and where it is, the colors, and how your home reflects your culture or personality.",
+ inc:["En mi casa hay…","La cama está al lado de…","Las paredes son…","Mi cuarto favorito es… porque…","Mi casa refleja…"],
+ q:["¿Cuántos cuartos hay en tu casa?","¿Qué hay en tu dormitorio?","¿Cuál es tu lugar favorito de la casa y dónde está?","¿Qué objeto de tu casa es importante para tu familia?"],
+ g:["hay","estar","prepPlace","adjectives"],
+ v:["sala","cocina","comedor","dormitorio","cuarto","baño","garaje","jardín","sótano","cama","mesa","silla","sofá","lámpara","estante","armario","espejo","alfombra","cuadro","cortinas","ventana","pared","paredes","rojo","azul","verde","amarillo","blanco","negro","gris","morado","rosado","anaranjado"]},
+{id:"e2-3",lv:2,unit:"Unidad 3 · Lección 2",pais:"México",title:"Cosas de casa",secs:75,prep:60,
+ p:"Explica quién hace los quehaceres en tu casa. ¿Qué tienes que hacer tú y con qué frecuencia? ¿Qué hacen los demás? ¿Es justo? Compara tu casa con una familia chicana que estudiamos.",
+ en:"Explain who does the chores at home: what you have to do and how often, what others do, whether it is fair, and how it compares with a Chicano family we studied.",
+ inc:["Yo tengo que… todos los días.","Mi hermano casi nunca…","Siempre pongo…","En mi opinión, es justo porque…","En una familia chicana…"],
+ q:["¿Qué quehaceres tienes que hacer en casa?","¿Con qué frecuencia haces tu cama?","¿Quién cocina en tu casa normalmente?","¿Qué quehacer no te gusta nada? ¿Por qué?"],
+ g:["tenerQue","freq","yoIrreg","serEstar"],
+ v:["quehaceres","hacer la cama","lavar los platos","sacar la basura","barrer","pasar la aspiradora","poner la mesa","quitar la mesa","cocinar","limpiar","ordenar","cortar el césped","lavar la ropa","sucio","sucia","limpio","limpia","desordenado","ordenado","justo","responsabilidad"]},
+{id:"e2-4",lv:2,unit:"Unidad 5 · Lección 1",pais:"España",title:"Mi día a día",secs:75,prep:60,
+ p:"Describe tu rutina de lunes a viernes, desde que te levantas hasta que te acuestas. Usa palabras de secuencia. Después, compara tu horario de comidas con el de un joven en España.",
+ en:"Describe your weekday routine from waking up to going to bed, using sequence words. Then compare your meal schedule with a teenager's in Spain.",
+ inc:["Primero, me levanto a las…","Luego me ducho y…","Después de las clases, voy a…","Por la noche, me acuesto a las…","En España, la comida es a las… pero yo…"],
+ q:["¿A qué hora te levantas los días de clase?","¿Qué haces después de las clases?","¿A qué hora cenas con tu familia?","¿Qué actividad extraescolar haces y cuándo?"],
+ g:["reflexive","ir","time","freq"],
+ v:["despertarse","me despierto","me levanto","me ducho","me cepillo","me visto","me acuesto","desayuno","almuerzo","comida","merienda","cena","horario","extraescolar","entrenamiento","equipo","partido","fútbol","baloncesto","natación","rutina"]},
+{id:"e2-5",lv:2,unit:"Unidad 5 · Lección 2",pais:"España",title:"Mi tiempo libre",secs:75,prep:60,
+ p:"¿Qué estás haciendo estos días en tu tiempo libre y qué vas a hacer este fin de semana? Describe tus planes con detalles: con quién, dónde y por qué.",
+ en:"What are you doing these days in your free time, and what are you going to do this weekend? Give details: who with, where and why.",
+ inc:["Estos días estoy leyendo…","Ahora mismo estoy…","Este sábado voy a…","Voy a ir con…","Va a ser divertido porque…"],
+ q:["¿Qué estás haciendo estos días para relajarte?","¿Qué vas a hacer este fin de semana?","¿Adónde vas con tus amigos normalmente?","¿Qué actividad nueva vas a probar este año?"],
+ g:["progressive","irA","ir"],
+ v:["tiempo libre","fin de semana","relajarme","salir","ir al cine","ir de compras","quedar con amigos","jugar videojuegos","ver series","montar en bicicleta","hacer ejercicio","escuchar música","concierto","partido","museo","parque","playa"]},
+{id:"e2-6",lv:2,unit:"Unidad 6 · Lección 2",pais:"Perú",title:"¡Buen provecho!",secs:90,prep:90,
+ p:"Presenta un plato típico peruano, como el ceviche o el lomo saltado. ¿Qué ingredientes tiene? Después, cuenta qué comiste ayer en el desayuno, el almuerzo y la cena. ¿Fue una comida sana?",
+ en:"Present a typical Peruvian dish, like ceviche or lomo saltado, and its ingredients. Then tell what you ate yesterday for breakfast, lunch and dinner. Was it healthy?",
+ inc:["El ceviche es un plato típico de…","Tiene mucho… y poca…","Ayer desayuné…","Almorcé… y cené…","Fue sano porque…"],
+ q:["¿Qué desayunaste esta mañana?","¿Cuál es tu comida favorita y qué ingredientes tiene?","¿Qué pediste la última vez que comiste en un restaurante?","¿Comes de forma sana? ¿Por qué?"],
+ g:["quantity","preterite"],
+ v:["ceviche","lomo saltado","ají de gallina","papa","papas","maíz","arroz","pescado","pollo","carne","limón","cebolla","ajo","verduras","frutas","sano","sana","saludable","picante","delicioso","rico","plato","menú","mesero","la cuenta","propina","desayuné","almorcé","cené"]},
+{id:"e2-7",lv:2,unit:"Todo sobre mí",pais:"Mundo hispano",title:"Etapas de la vida",secs:90,prep:90,
+ p:"Cuenta la historia de tu vida hasta hoy. ¿Cómo eras de niño o de niña y qué te gustaba hacer? ¿Qué eventos importantes pasaron en tu vida? Usa palabras de secuencia.",
+ en:"Tell the story of your life so far: what you were like as a child, what you liked to do, and important events that happened. Use sequence words.",
+ inc:["Nací en… en el año…","De niño / De niña, era… y me gustaba…","Cuando tenía … años, …","Un día, …","Después, … y ahora…"],
+ q:["¿Dónde naciste y dónde vivías de niño o de niña?","¿Qué te gustaba hacer cuando eras pequeño o pequeña?","¿Cuál fue un día muy importante en tu vida?","¿Cómo era tu mejor amigo o amiga de la infancia?"],
+ g:["irregPret","imperfect","pretImp"],
+ v:["nací","infancia","niñez","adolescencia","de niño","de niña","cuando era","cuando tenía","cumpleaños","graduarse","nos mudamos","primer día","aprendí a","amistad","recuerdo","etapa","vida"]},
+{id:"e2-8",lv:2,unit:"Lectura",pais:"España",title:"¡Viva el toro!",secs:90,prep:90,
+ p:"Resume lo que pasó en «¡Viva el toro!» y describe a los personajes. Después, da tu opinión: ¿la corrida de toros es una tradición, un deporte o las dos cosas? Explica los pros y los contras.",
+ en:"Summarize what happened in the reader and describe the characters. Then give your opinion: is bullfighting a tradition, a sport, or both? Explain the pros and cons.",
+ inc:["Al principio, …","El personaje principal era…","Luego, …","Al final, …","En mi opinión, … porque…"],
+ q:["¿Quién era el personaje más interesante y por qué?","¿Qué pasó al final del libro?","¿Qué opinas de las corridas de toros?","¿Qué tradición de tu cultura es importante para ti?"],
+ g:["preterite","imperfect","pretImp"],
+ v:["toro","torero","corrida","plaza de toros","tradición","deporte","cultura","cruel","peligroso","valiente","animal","público","opinión","pros","contras","polémica"]},
+
+/* ---------- ESPAÑOL 3 / 3H ---------- */
+{id:"e3-1",lv:3,unit:"Unidad preliminar",pais:"Mundo hispano",title:"¿Quién soy yo?",secs:90,prep:90,
+ p:"Preséntate en el pasado, el presente y el futuro cercano: ¿cómo eras de niño o de niña?, ¿cómo es tu rutina ahora?, ¿qué hiciste el verano pasado? y ¿qué vas a hacer este año?",
+ en:"Introduce yourself across time: what you were like as a child, your routine now, what you did last summer, and what you are going to do this year.",
+ inc:["De niño / De niña, era… y siempre…","Ahora, todos los días me…","El verano pasado, fui a…","Este año voy a…","Me siento… porque…"],
+ q:["¿Cómo eras cuando tenías diez años?","¿Qué hiciste el verano pasado?","¿Cómo te sientes al empezar este año?","¿Qué planes tienes con tus amigos este mes?"],
+ g:["imperfect","preterite","reflexive","irA"],
+ v:["personalidad","rutina","verano","vacaciones","sentirse","me siento","emocionado","emocionada","nervioso","nerviosa","tranquilo","tranquila","orgulloso","orgullosa","planes","metas","carrera","sacar buenas notas"]},
+{id:"e3-2",lv:3,unit:"Unidad 1 · Lección 1",pais:"España",title:"Así es mi barrio",secs:90,prep:90,
+ p:"Describe tu barrio o tu ciudad. ¿Qué servicios y tiendas hay? ¿Dónde están los lugares más importantes? ¿Cómo te mueves por la ciudad y qué medios de transporte son más sostenibles? Termina con una invitación a un amigo para salir.",
+ en:"Describe your neighborhood or town: services and shops, where key places are, how you get around and which transportation is most sustainable. End by inviting a friend out.",
+ inc:["En mi barrio hay…","La biblioteca está cerca de…","Normalmente voy en…","El transporte más sostenible es…","¿Quieres salir conmigo el sábado? Podemos…"],
+ q:["¿Cómo es tu barrio?","¿Qué medio de transporte usas más y por qué?","¿Qué lugar de tu ciudad le recomiendas a un visitante?","Oye, ¿quieres salir conmigo este viernes? ¿Qué podemos hacer?"],
+ g:["hay","serEstar","salirVenir","prepPron"],
+ v:["barrio","ciudad","vecino","vecinos","servicios","ayuntamiento","farmacia","panadería","supermercado","estación","parada","metro","autobús","bicicleta","a pie","en coche","tren","sostenible","contaminación","plaza","calle","esquina","cerca de","lejos de","enfrente de","quedar","invitación"]},
+{id:"e3-3",lv:3,unit:"Unidad 1 · Lección 2",pais:"España",title:"En comunidad",secs:105,prep:90,
+ p:"Presenta las normas para tener una buena comunidad escolar o un buen barrio. ¿Qué se debe hacer y qué no se puede hacer? ¿Qué es un buen vecino? Explica cómo ayudas tú a tu comunidad, por ejemplo, con el reciclaje o el voluntariado.",
+ en:"Present the rules for a good school community or neighborhood: what you should do and what is not allowed, what makes a good neighbor, and how you help your community (recycling, volunteering).",
+ inc:["Para ser un buen vecino, hay que…","En nuestro colegio, se debe… y no se puede…","Está prohibido…","Mi vecina es mayor y la ayudo con…","Reciclo el plástico y lo…"],
+ q:["Para ti, ¿qué es un buen vecino?","¿Qué norma de tu colegio te parece importante? ¿Por qué?","¿Ayudas a alguien en tu comunidad? ¿Cómo lo ayudas?","¿Qué se recicla en tu casa?"],
+ g:["oblig","seImpers","objPron"],
+ v:["comunidad","vecino","vecina","normas","reglas","respetar","ayudar","voluntariado","voluntario","voluntaria","reciclar","reciclaje","basura","plástico","vidrio","papel","contenedor","ruido","compartir","colaborar","prohibido","permitido","convivencia"]},
+{id:"e3-4",lv:3,unit:"Lectura",pais:"Mundo hispano",title:"El escape",secs:105,prep:90,
+ p:"Resume «El escape». ¿Quiénes son Federico, Rubén y Damián y cómo es su pueblo, Buena Vista? ¿Qué vieron en la vieja librería el viernes 13 de junio y qué hicieron después? ¿Quién era el verdadero criminal y cómo terminó la historia? Describe el ambiente con el imperfecto y los eventos con el pretérito.",
+ en:"Summarize El escape: who Federico, Rubén and Damián are and what their town, Buena Vista, is like; what they saw in the old bookstore on Friday the 13th and what they did next; who the real criminal was and how the story ended. Describe the setting with the imperfect and the events with the preterite.",
+ inc:["Federico, Rubén y Damián eran…", "Buena Vista era un pueblo que…", "El viernes 13 de junio, en la vieja librería, vieron…", "De repente, …", "Al final, …"],
+ q:["¿Cómo era el personaje principal al principio de la historia?","¿Cuál fue el momento más importante del libro?","¿Qué decisión tomó el personaje principal? ¿Estás de acuerdo?","¿Qué aprendiste sobre la cultura en el libro?"],
+ g:["preterite","imperfect","pretImp"],
+ v:["amigos", "amistad", "pueblo", "vecindario", "Buena Vista", "librería", "fábrica", "edificios abandonados", "crisis", "revitalización", "alcalde", "andar en patineta", "patineta", "rampa", "competencia", "grabar", "celular", "video", "YouTube", "pelea", "pistola", "matar", "asesino", "herido", "cadáver", "billetera", "foto", "esconderse", "escondite", "policía", "oficial", "sargento", "malentendido", "amenazar", "evidencia", "peligro", "miedo", "secreto", "proteger", "salvar", "héroe", "pesadilla", "declaración", "de repente", "mientras", "al principio", "al final"]},
+{id:"e3-5",lv:3,unit:"Unidad 2 · Lección 1",pais:"Argentina",title:"¡Me encanta viajar!",secs:105,prep:90,
+ p:"Planea un viaje a Argentina. ¿Qué lugares vas a conocer, como la Patagonia, las cataratas del Iguazú o Buenos Aires? ¿Cómo es la geografía y qué tiempo hará? Describe el lugar más impresionante y explica cómo serás un turista responsable.",
+ en:"Plan a trip to Argentina: the places you will visit (Patagonia, Iguazú Falls, Buenos Aires), the geography and the weather, the most impressive place, and how you will be a responsible tourist.",
+ inc:["El próximo verano viajaré a…","Conoceré…","La Patagonia es el lugar más… del país.","Hará frío porque…","Para ser un turista responsable, …"],
+ q:["¿Prefieres viajar a la playa, a la montaña o a la ciudad? ¿Por qué?","¿Qué ciudad conoces mejor y qué sabes de su historia?","¿Cuál es el paisaje más bonito que conoces?","¿Adónde viajarás en el futuro y qué harás allí?"],
+ g:["conocerSaber","superl","future"],
+ v:["viajar","viaje","paisaje","montaña","cordillera","glaciar","cataratas","selva","desierto","pampa","costa","río","lago","norte","sur","este","oeste","clima","turismo responsable","turista","mochila","aventura","Patagonia","Buenos Aires"]},
+{id:"e3-6",lv:3,unit:"Unidad 2 · Lección 2",pais:"Argentina",title:"Diario de viaje",secs:120,prep:90,
+ p:"Cuenta un viaje que hiciste (real o imaginario). ¿Adónde fuiste, con quién y cómo llegaste? ¿Dónde te alojaste? ¿Qué hiciste cada día? ¿Cómo fue la experiencia y qué aprendiste?",
+ en:"Tell about a trip you took (real or imaginary): where, with whom, how you got there, where you stayed, what you did each day, how it was and what you learned.",
+ inc:["El año pasado fui a…","Viajamos en…","Nos alojamos en…","El primer día, … El segundo día, …","Fue una experiencia… porque aprendí…"],
+ q:["¿Cuál fue el mejor viaje de tu vida?","¿Dónde te alojaste y qué te pareció?","¿Qué fue lo más difícil del viaje?","¿Qué le recomiendas hacer a un amigo que va a ese lugar?"],
+ g:["preterite","pretSIH","pretStem"],
+ v:["alojarse","nos alojamos","hotel","albergue","hostal","reserva","vuelo","aeropuerto","equipaje","pasaporte","guía","excursión","recorrido","monumento","primer","segundo","tercer","experiencia","inolvidable","aprendí","recuerdo"]},
+{id:"e3-7",lv:3,unit:"Lectura",pais:"Argentina",title:"La Guerra Sucia",secs:120,prep:90,
+ p:"Explica qué pasó en Argentina durante la Guerra Sucia (1976–1983) y cómo lo muestra el libro. ¿Quién es Leslie y por qué viajó a Buenos Aires? ¿Qué le pasó a Raúl y qué hacen Magdalena y las Abuelas de Plaza de Mayo? Luego, di qué harías tú en la situación de Leslie y por qué.",
+ en:"Explain what happened in Argentina during the Dirty War (1976–1983) and how the book shows it: who Leslie is and why she traveled to Buenos Aires, what happened to Raúl, and what Magdalena and the Abuelas de Plaza de Mayo do. Then say what you would do in Leslie's situation and why.",
+ inc:["En 1977, Leslie, una periodista estadounidense, …", "Leslie viajó a Buenos Aires para investigar…", "Raúl, el hijo de Magdalena, …", "Las Abuelas de Plaza de Mayo…", "En la situación de Leslie, yo…"],
+ q:["¿Qué aprendiste sobre la historia de Argentina?","¿Cómo se sentía el personaje principal?","¿Qué harías tú en su lugar?","¿Por qué es importante recordar la historia?"],
+ g:["pretImp","conditional"],
+ v:["periodista", "reportera", "artículo", "editor", "prensa", "investigar", "investigación", "pruebas", "acusaciones", "gobierno militar", "gobierno", "dictadura", "desaparecer", "desaparecido", "desaparecidos", "desaparición", "sospechoso", "secuestrar", "peligro", "miedo", "inquietud", "angustia", "Abuelas de Plaza de Mayo", "Madres de Plaza de Mayo", "derechos humanos", "justicia", "memoria", "recordar", "Buenos Aires", "empanadas", "hijo", "madre"],vc:["la ESMA", "tortura"]},
+{id:"e3-8",lv:3,unit:"Proyecto final",pais:"Latinoamérica",title:"Un país latinoamericano",secs:120,prep:120,
+ p:"Presenta un país latinoamericano (no España ni Argentina). Habla de su geografía, de su historia o de un evento importante, de un producto o una práctica cultural, y de por qué la gente debería visitarlo. Compara un aspecto con tu comunidad.",
+ en:"Present a Latin American country (not Spain or Argentina): geography, history or a key event, a cultural product or practice, and why people should visit. Compare one aspect with your community.",
+ inc:["Hoy vamos a presentar…","Está en… y su capital es…","En el pasado, …","Una práctica cultural importante es…","A diferencia de mi comunidad, …"],
+ q:["¿Por qué elegiste este país?","¿Qué producto o práctica cultural de ese país te interesa más?","¿En qué se parece ese país a tu comunidad?","¿Qué harías primero en una visita a ese país?"],
+ g:["pretImp","future","conditional","superl"],
+ v:["país","capital","población","geografía","frontera","independencia","historia","producto","práctica","tradición","comida típica","fiesta","moneda","idioma","indígena","comparar","a diferencia de","igual que"]},
+
+/* ---------- ESPAÑOL 4 (College Intermediate) ---------- */
+{id:"e4-1",lv:4,unit:"Lección 1",pais:"Chile · España",title:"Las relaciones personales",secs:150,prep:120,
+ p:"¿Cómo se mantiene una relación sana, ya sea de amistad, de familia o de pareja? Habla de tus relaciones en el pasado, el presente y el futuro. Incluye una canción o un poema que estudiamos y explica cómo presenta el amor o la amistad.",
+ en:"How do you keep a healthy relationship (friendship, family or romantic)? Talk about your relationships past, present and future, and include a song or poem we studied and how it presents love or friendship.",
+ inc:["Para mí, una relación sana…","Cuando era niño / niña, mi mejor amigo…","Ahora me llevo bien con… porque…","Me molesta cuando…","En el poema de Neruda, …"],
+ q:["¿Qué cualidades buscas en un buen amigo o una buena amiga?","¿Cómo mantienes el contacto con amigos que viven lejos?","¿Qué canción en español sobre el amor te gusta y por qué?","¿Cómo eran tus amistades en la escuela primaria?"],
+ g:["serEstar","progressive","reflexive","gustarLike"],
+ v:["activo", "antipático", "atlético", "deportista", "cariñoso", "celoso", "chistoso", "cómico", "gracioso", "comprensivo", "confiado", "confiable", "cuidadoso", "débil", "divertido", "fiel", "fuerte", "hablador", "honesto", "inteligente", "irritante", "molesto", "maduro", "inmaduro", "mentiroso", "orgulloso", "perezoso", "relajado", "reservado", "responsable", "seguro", "inseguro", "sensible", "servicial", "simpático", "sincero", "sociable", "tacaño", "tímido", "torpe", "tradicional", "tranquilo", "agobiado", "ansioso", "avergonzado", "decepcionado", "deprimido", "disgustado", "emocionado", "enojado", "nervioso", "preocupado", "solitario", "apreciar", "confiar", "llorar", "odiar", "sentirse", "tener miedo", "tener vergüenza", "agradecer", "familiares", "parientes", "sobrino", "hermanastro", "mejor amigo", "cercanos", "el abrazo", "el alma", "el beso", "la cita", "el compromiso", "el corazón", "el divorcio", "la lealtad", "la pareja", "abrazar", "amar", "querer", "apoyar", "besar", "coquetear", "cuidar", "discutir", "enamorarse", "impresionar", "llevarse bien", "llevarse mal", "perdonar", "proponer matrimonio", "rechazar", "respetar", "romper con", "salir con", "soportar", "tener celos", "casado", "divorciado", "separado", "soltero", "viudo", "cambiar de opinión", "comunicar", "darse cuenta de que", "estar de acuerdo", "evitar", "interpretar", "mejorar", "molestar", "reconocer", "tener en cuenta", "valorar", "el consejo", "el derecho", "la expectativa", "la experiencia", "el pensamiento", "el sentimiento", "poema", "canción", "verso"]},
+{id:"e4-2",lv:4,unit:"Lección 2",pais:"Mundo hispano",title:"Las diversiones",secs:150,prep:120,
+ p:"Comparación cultural: compara una actividad de ocio o una fiesta de un país hispanohablante con una de tu comunidad. Explica los productos, las prácticas y las perspectivas. Incluye cómo pasabas el tiempo libre de niño o de niña y qué hiciste el fin de semana pasado.",
+ en:"Cultural comparison: compare a pastime or celebration in a Spanish-speaking country with one in your community (products, practices and perspectives). Include how you spent free time as a child and what you did last weekend.",
+ inc:["En España, el fútbol…","En mi comunidad, en cambio, …","De niño / De niña, siempre…","El fin de semana pasado, …","Esta práctica refleja la perspectiva de que…"],
+ q:["¿Qué hacías en tu tiempo libre cuando eras niño o niña?","¿Qué hiciste el fin de semana pasado?","¿Qué fiesta de un país hispanohablante te parece interesante? ¿Por qué?","¿Qué pasatiempo le recomiendas a un estudiante estresado?"],
+ g:["objPron","preterite","pretImp"],
+ v:["asistir a un concierto", "bailar", "hacer senderismo", "ir a una fiesta", "parque de atracciones", "ir al cine", "ir de compras", "videojuegos", "jugar al billar", "jugar al boliche", "juegos de mesa", "leer libros", "revistas", "practicar un hobby", "salir con amigos", "ver una película", "correr", "hacer jogging", "esquiar", "artes marciales", "ciclismo", "escalada", "natación", "nadar", "ir al gimnasio", "fútbol", "golf", "pádel", "tenis", "voleibol", "baloncesto", "surf", "yoga", "actuar en una obra", "aplaudir", "espectáculo", "bailar al ritmo de la música", "cantar en un coro", "componer canciones", "comprar boletos", "música en vivo", "ir al teatro", "ópera", "grupo de teatro", "tocar un instrumento", "obra de teatro", "espectáculo de danza", "musical", "acuario", "biblioteca", "campo de deportes", "centro comercial", "centro cultural", "discoteca", "club nocturno", "estadio", "museo", "parque", "playa", "plaza", "sala de cine", "teatro", "zoológico", "zócalo", "clases de baile", "sitio histórico", "monumento", "canal de YouTube", "aplicaciones", "podcasts", "videollamadas", "juegos en línea", "navegar por internet", "redes sociales", "series en línea", "exposición de arte", "feria gastronómica", "picnic", "festival cultural", "reunión social", "feria local", "desfile", "carnaval", "cocinar", "recetas", "jardinería", "manualidades", "meditación", "rompecabezas", "dardos", "karaoke", "trivia", "club de lectura", "fotografía", "producto", "práctica", "perspectiva", "en cambio", "mientras que"]},
+{id:"e4-7",lv:4,unit:"Lección 3",pais:"Mundo hispano",title:"Las profesiones",secs:165,prep:120,
+ p:"Describe la profesión de tus sueños. ¿Qué estudiarás en la universidad y qué títulos necesitarás? ¿Qué buscas en un puesto de trabajo: el sueldo, los beneficios, el ambiente laboral? Explica tus metas profesionales y personales para los próximos diez años y compara el mundo laboral de tu comunidad con el de un país hispanohablante.",
+ en:"Describe your dream profession: what you will study and which degrees you will need, what you look for in a job (salary, benefits, work environment), your professional and personal goals for the next ten years, and how the world of work in your community compares with a Spanish-speaking country.",
+ inc:["Me gustaría ser… porque…","En la universidad, me especializaré en…","Busco un puesto que tenga…","En diez años, seré… y tendré…","En España, a diferencia de aquí, …"],
+ q:["¿Qué profesión te interesa más y por qué?","¿Qué buscas en un trabajo: un buen sueldo, un buen ambiente laboral o algo más?","¿Qué harás para conseguir el trabajo de tus sueños?","¿Cómo te preparas para una entrevista de trabajo?"],
+ g:["future","subjAdj","porPara"],
+ v:["abogado", "actor", "actriz", "agente inmobiliario", "arqueólogo", "arquitecto", "atleta profesional", "bombero", "camarero", "cartero", "científico", "científico de datos", "cocinero", "consejero", "consultor", "contador", "corredor de bolsa", "dentista", "director de proyecto", "doctor", "médico", "diseñador", "enfermero", "farmacéutico", "fotógrafo", "mujer de negocios", "hombre de negocios", "ingeniero", "maestro", "profesor", "oficial militar", "peluquero", "periodista", "piloto", "pintor", "policía", "político", "programador", "psicólogo", "reportero", "secretario", "técnico", "terapeuta", "trabajador social", "vendedor", "veterinario", "carpintero", "contratista", "electricista", "mecánico", "plomero", "ambiente laboral", "el anuncio", "el ascenso", "el aspirante", "aumento de sueldo", "los beneficios", "seguro médico", "plan de retiro", "la carrera", "el cliente", "la compañía", "la empresa", "el currículum", "desarrollo profesional", "el empleado", "el empleo", "la entrevista", "el entrevistador", "formación profesional", "el gerente", "el jefe", "los negocios", "la ocupación", "la profesión", "el puesto", "la reunión", "el salario", "el sueldo", "la solicitud", "el teletrabajo", "el trabajo", "videoconferencia", "ascender", "contratar", "cumplir con los requisitos", "dejar", "despedir", "entrenar", "entrevistar", "ganar", "hacer un papel", "invertir", "obtener", "renunciar", "solicitar", "la universidad", "la especialidad", "la licenciatura", "la maestría", "el doctorado", "estudiante universitario", "escuela de posgrado", "ayuda financiera", "el diploma", "la matrícula", "especializarse en", "graduarse", "la decisión", "la meta", "el plan", "el proyecto", "casarse", "hacerse", "lograr", "tener éxito"]},
+{id:"e4-3",lv:4,unit:"Lección 4 · Cajas de cartón",pais:"Estados Unidos",title:"Inmigración y migración",secs:165,prep:120,
+ p:"Compara la vida diaria de un trabajador migrante, como la familia de Panchito en «Cajas de cartón», con tu propia vida. ¿Qué desafíos enfrentan los trabajadores migrantes y sus hijos? Da tu opinión y haz recomendaciones: ¿qué es necesario que hagan las comunidades y el gobierno?",
+ en:"Compare the daily life of a migrant worker, like Panchito's family in Cajas de cartón, with your own. What challenges do migrant workers and their children face? Give your opinion and recommendations: what is it necessary for communities and the government to do?",
+ inc:["Un trabajador migrante se levanta…","Yo, en cambio, …","Uno de los mayores desafíos es…","Es necesario que el gobierno…","Recomiendo que las comunidades…"],
+ q:["En tu opinión, ¿qué desafíos enfrentan las familias inmigrantes?","¿Qué aprendiste del cuento o del documental sobre los trabajadores migrantes?","¿Qué recomiendas que hagan las escuelas para apoyar a los estudiantes recién llegados?","¿Qué historia de inmigración hay en tu familia o en tu comunidad?"],
+ g:["subjNoun","commands","porPara"],
+ v:["migración", "migrar", "migrante", "trabajadores migrantes", "mudarse", "inmigración", "inmigrante", "agrícola", "el campo", "la cosecha", "recoger", "fresas", "uvas", "cajas de cartón", "empacar", "chozas", "contratista", "braceros", "permiso", "las leyes", "derechos", "proteger", "apoyar", "vulnerable", "marginado", "peligroso", "exigente", "temporal", "constante", "trabajo infantil", "salud", "atención médica", "calidad de vida", "condiciones de trabajo", "sacrificarse", "abandonar", "interrumpir", "continuar", "afectar", "depender de", "exponer a", "permitir", "a lo largo del año", "fuera del horario escolar", "escuela", "maestro", "sobrevivir", "frontera", "oportunidad", "desafío", "discriminación", "comunidad"]},
+{id:"e4-5",lv:4,unit:"Lección 5",pais:"Argentina",title:"La historia oficial",secs:180,prep:120,
+ p:"Analiza a un personaje de «La historia oficial». ¿Cómo cambió a lo largo de la película? ¿Qué había pasado en Argentina antes de que empezara la historia? Relaciona la película con el contexto histórico de la Guerra Sucia y con tu propia experiencia.",
+ en:"Analyze a character from La historia oficial: how they changed during the film, what had happened in Argentina before the story begins, and how the film connects to the Dirty War and your own experience.",
+ inc:["Al principio de la película, Alicia…","Antes de 1983, el gobierno militar había…","Poco a poco, ella descubre…","La película ha mostrado…","Esta historia me ha hecho pensar en…"],
+ q:["¿Cómo cambia la protagonista a lo largo de la película?","¿Qué ya había pasado en Argentina cuando empieza la película?","¿Qué escena te ha impactado más y por qué?","¿Por qué es importante que una sociedad recuerde su historia?"],
+ g:["presPerf","pastPerf"],
+ v:["adoptado", "adoptada", "adopción", "pelo recogido", "pelo suelto", "subversivo", "el exilio", "los recortes", "el periódico", "la manifestación", "protestar", "cómplice", "la complicidad", "asesinos", "asesinar", "culpable", "la censura", "libertad de prensa", "ingenua", "la ingenuidad", "la compasión", "la misericordia", "el cura", "pecador", "pecados", "desafiar", "el desafío", "la conciencia limpia", "asesores", "socios", "desaparecer", "desaparecidos", "izquierdista", "socialista", "derechista", "golpe de estado", "liberar", "rechazar", "sobrevivir", "olvidar", "secuestrar", "el secuestro", "engañar", "denunciar", "la denuncia", "evitar", "involucrado", "la mecedora", "dictadura", "represión", "memoria histórica", "Madres de Plaza de Mayo", "Abuelas de Plaza de Mayo", "huir", "silenciar", "preservar", "descubrir", "cuestionar", "defender", "la verdad", "justicia", "protagonista", "escena"],vc:["tortura"]},
+{id:"e4-6",lv:4,unit:"Lección 6",pais:"México",title:"El muralismo mexicano",secs:180,prep:120,
+ p:"Interpreta un mural de Diego Rivera, José Clemente Orozco o David Alfaro Siqueiros, o una obra de arte urbano. ¿Qué imágenes y temas presenta? ¿Qué mensaje transmite y qué relación tiene con la Revolución mexicana o con su comunidad? Luego, describe el mural que tú pintarías: si pudieras pintar un mural en tu escuela, ¿qué representaría y por qué?",
+ en:"Interpret a mural by Rivera, Orozco or Siqueiros: its images, themes and connection to the Mexican Revolution. Then describe the mural you would paint: if you could paint one at school, what would it show and why?",
+ inc:["En el mural de…, se ven…","Los colores representan…","Después de la Revolución, los muralistas querían que…","Si pudiera pintar un mural, …","Mi mural mostraría…"],
+ q:["¿Qué mural mexicano te impresionó más y por qué?","¿Por qué crees que los muralistas pintaban en edificios públicos?","Si pudieras pintar un mural en tu comunidad, ¿qué representaría?","¿Qué arte público hay en tu ciudad?"],
+ g:["conditional","pastSubj"],
+ v:["el muralista", "el artista", "el pintor", "el grafitero", "el muro", "la pared", "espacio público", "edificios públicos", "pintar", "revelar", "plasmar", "informar", "transmitir un mensaje", "contar", "narrar", "documentar", "el mural", "el graffiti", "arte callejero", "arte urbano", "resistir", "oponerse a", "luchar por", "rebelarse contra", "criticar", "celebrar", "unificar", "educativo", "revolucionario", "accesible", "analfabeto", "revolución", "campesinos", "indígenas", "símbolo", "representar", "colores", "obra"]}
+];
+
+/* made-up samples so the studio opens mid-use (first topic of each level) */
+const SAMPLES={
+ "e1-1":"Hola, me llamo Alex. Soy de Mount Prospect, Illinois. Tengo quince años. Mi cumpleaños es el doce de mayo. Mi día favorito es el sábado porque no tengo clases. Hoy hace frío y hace sol. ¡Gracias!",
+ "e2-1":"Hola, me llamo Alex y estoy en el décimo grado. Este año tengo clases de matemáticas, química y español. Mi clase favorita es español porque la profesora es muy simpática. En mi tiempo libre, juego al fútbol y leo libros. Me encanta la música latina pero no me gusta el reguetón. Mi familia es pequeña: mi mamá, mi hermano y yo. Mi hermano es muy divertido. Admiro a Lionel Messi porque es un futbolista muy trabajador y ayuda a muchos niños. Eso es todo. ¡Gracias!",
+ "e3-1":"Hola, soy Alex. De niño, era muy tímido y siempre jugaba con mis legos en casa. Mi familia vivía en Chicago, pero cuando tenía ocho años nos mudamos a Mount Prospect. Ahora, todos los días me levanto a las seis y media, me ducho y voy al colegio en coche. Después de las clases, practico el béisbol con mi equipo. El verano pasado fui a Wisconsin con mis primos y nadamos en un lago muy bonito. También trabajé en una heladería. Este año voy a estudiar mucho porque quiero sacar buenas notas. Además, voy a aprender a manejar. Me siento emocionado pero un poco nervioso. En conclusión, soy una persona tranquila y trabajadora. ¡Gracias!",
+ "e4-1":"Para mí, una relación sana se basa en la confianza, el respeto y la comunicación. Cuando era niño, mi mejor amigo vivía en mi calle y siempre jugábamos juntos después de la escuela. Sin embargo, su familia se mudó a Texas y ahora nos comunicamos por videollamada. Me encanta hablar con él porque me conoce muy bien. Hoy en día, me llevo bien con mis padres, aunque a veces nos peleamos por el uso del teléfono. Me molesta cuando no me escuchan, pero normalmente nos reconciliamos rápido. En cuanto a las relaciones de pareja, creo que los celos son muy tóxicos. En el poema de Neruda que estudiamos, el poeta está triste porque ya no está con la persona que ama. Dice que es tan corto el amor y tan largo el olvido. Esta idea me parece muy verdadera. En el futuro, quiero tener amistades que duren toda la vida. En resumen, las relaciones necesitan tiempo, paciencia y mucho cariño."
+};
+
+/* ===== SELF-CHECK RUBRICS (ACTFL Proficiency Guidelines 2024 + Performance Descriptors; AP scoring rows) ===== */
+const SUB={NM:"Novice Mid",NH:"Novice High",IL:"Intermediate Low",IM:"Intermediate Mid",IH:"Intermediate High",AL:"Advanced Low"};
+const COLS={1:["NM","NH","IL"],2:["NM","NH","IL"],3:["IL","IM","IH"],4:["IM","IH","AL"]};
+const COLLAB={1:["Building toward","My goal","Going beyond"],2:["Starting point","Growing","End-of-year goal"],3:["Starting point","End-of-year goal","Going beyond"],4:["Building toward","My goal","Going beyond"]};
+const GOALCOL={1:1,2:2,3:1,4:1};
+const RUB={
+ pres:[
+  {k:"task",n:"Doing the task",act:"Functions · Contexts",ap:"Task Execution",d:{
+   NM:"I name things and give basic facts using memorized words and phrases.",
+   NH:"I give basic information on familiar topics, mostly with memorized phrases and some sentences of my own.",
+   IL:"I create my own sentences to share information and preferences on familiar topics, mostly in the present.",
+   IM:"I share information, opinions and preferences with some details, and I begin to tell what happened.",
+   IH:"I explain and describe with details, and I tell what happened, what happens and what will happen most of the time.",
+   AL:"I narrate and describe in the past, present and future on familiar and some new topics, with good detail."}},
+  {k:"org",n:"Sentences and organization",act:"Text Type",ap:"Organization",d:{
+   NM:"Lists of words and memorized phrases.",
+   NH:"Short sentences, some memorized. I list ideas one by one.",
+   IL:"Simple sentences I create, with a clear beginning and end.",
+   IM:"Strings of sentences, some joined with linking words. A clear beginning, middle and end.",
+   IH:"Mostly connected sentences that start to form paragraphs. My ideas flow in a logical order.",
+   AL:"Organized, detailed paragraphs with smooth transitions."}},
+  {k:"lang",n:"Grammar and accuracy",act:"Language Control",ap:"Language Control",d:{
+   NM:"Memorized phrases are mostly right. My own sentences have many errors.",
+   NH:"Memorized language is accurate. I use mostly the present tense, with errors when I create.",
+   IL:"The present tense is mostly correct. A listener used to learners understands me.",
+   IM:"The present is solid. Past and future appear with some errors. A listener used to learners understands me easily.",
+   IH:"Good control of present, past and future most of the time. Errors show up in harder grammar.",
+   AL:"Consistent control of common grammar. Even a listener not used to learners understands me."}},
+  {k:"vocab",n:"Vocabulary",act:"Vocabulary",ap:"Language Control",d:{
+   NM:"A few common words and set expressions.",
+   NH:"Common words for familiar topics. I repeat the same words a lot.",
+   IL:"Words for everyday topics and the units we studied.",
+   IM:"Words for everyday and studied topics, with some variety.",
+   IH:"Varied words for studied topics, including some precise ones.",
+   AL:"A broad range of words, including some specialized ones."}},
+  {k:"cult",n:"Culture",act:"Cultural Awareness",ap:"Cultural Understanding",d:{
+   NM:"I use memorized polite expressions (hola, gracias).",
+   NH:"I use memorized polite expressions and name a cultural fact we learned.",
+   IL:"I mention a cultural product or practice from what we studied.",
+   IM:"I describe a cultural product or practice and compare it with my own community.",
+   IH:"I explain what a product or practice shows about what people value.",
+   AL:"I use cultural knowledge to explain perspectives and make thoughtful comparisons."}},
+  {k:"deliv",n:"Delivery and strategies",act:"Communication Strategies · Pronunciation",ap:"Delivery",d:{
+   NM:"I rely on a practiced script. I pause a lot and may switch to English.",
+   NH:"I rely on a practiced format. I repeat words and pause to find them.",
+   IL:"I pause and correct myself often, but I keep going in Spanish.",
+   IM:"I notice and fix some errors. I use simpler words when I don’t know one.",
+   IH:"I speak with confidence. I correct myself and use other words when I get stuck.",
+   AL:"I speak smoothly. I rephrase, give examples and explain words I don’t know."}}
+ ],
+ conv:[
+  {k:"task",n:"Answering and keeping it going",act:"Functions",ap:"Task Execution",d:{
+   NM:"I answer with single words or memorized phrases.",
+   NH:"I answer simple questions with short sentences and ask a memorized question like “¿Y tú?”",
+   IL:"I answer and ask simple questions with sentences I create. I mostly respond.",
+   IM:"I answer with details, ask follow-up questions and help keep the conversation going.",
+   IH:"I start, continue and end conversations easily. I explain and give examples.",
+   AL:"I handle conversations in the past, present and future, even when something unexpected comes up."}},
+  {k:"org",n:"Sentences",act:"Text Type",ap:"Fluency",d:{
+   NM:"Words and memorized phrases.",
+   NH:"Short sentences, some memorized.",
+   IL:"Simple sentences I create.",
+   IM:"Strings of sentences, some connected.",
+   IH:"Connected sentences; some answers are paragraph-length.",
+   AL:"Organized, detailed, paragraph-length answers."}},
+  {k:"lang",n:"Grammar and accuracy",act:"Language Control",ap:"Language Control",d:{
+   NM:"Memorized phrases are mostly right. My own sentences have many errors.",
+   NH:"Memorized language is accurate. I use mostly the present tense, with errors when I create.",
+   IL:"The present tense is mostly correct. A partner used to learners understands me.",
+   IM:"The present is solid. Past and future appear with some errors. A partner used to learners understands me easily.",
+   IH:"Good control of present, past and future most of the time. Errors show up in harder grammar.",
+   AL:"Consistent control of common grammar. Even a partner not used to learners understands me."}},
+  {k:"vocab",n:"Vocabulary",act:"Vocabulary",ap:"Language Control",d:{
+   NM:"A few common words and set expressions.",
+   NH:"Common words for familiar topics. I repeat the same words a lot.",
+   IL:"Words for everyday topics and the units we studied.",
+   IM:"Words for everyday and studied topics, with some variety.",
+   IH:"Varied words for studied topics, including some precise ones.",
+   AL:"A broad range of words, including some specialized ones."}},
+  {k:"deliv",n:"Strategies",act:"Communication Strategies",ap:"Fluency",d:{
+   NM:"I repeat words, use gestures or switch to English when I’m stuck.",
+   NH:"I ask for repetition (“¿Puedes repetir?”) and repeat words.",
+   IL:"I ask simple questions to check meaning and sometimes correct myself.",
+   IM:"I ask for clarification, correct myself and use other words when I’m missing one.",
+   IH:"I rephrase, correct myself and explain around a missing word without stopping.",
+   AL:"I use many strategies smoothly: I restate, rephrase and explain."}},
+  {k:"cult",n:"Culture",act:"Cultural Awareness",ap:"Cultural Understanding",d:{
+   NM:"I use polite greetings and expressions.",
+   NH:"I use polite greetings and expressions in practiced situations.",
+   IL:"I use culturally appropriate expressions in familiar situations.",
+   IM:"I mention cultural products or practices and compare them with mine.",
+   IH:"I explain what a custom shows about a culture.",
+   AL:"I adjust what I say using what I know about the culture."}}
+ ]
+};
+const CULT=["cultura","tradición","tradiciones","costumbre","costumbres","típico","típica","celebra","celebran","fiesta","en méxico","en españa","en colombia","en chile","en perú","en argentina","en puerto rico","a diferencia de","al igual que","en cambio","mientras que","refleja","reflejan","muestra","demuestra","valores","perspectiva","práctica","producto"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('s');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('s'),2400)};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let WB='(?:(?<![\\p{L}\\p{N}])(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])(?![\\p{L}\\p{N}]))';try{new RegExp(WB,'u')}catch(e){WB='\\b'}
+const ub=(re,extra='')=>new RegExp(re.source.replace(/\\b/g,WB),[...new Set((re.flags+extra+'u').split(''))].join(''));
+const toks=s=>s.toLowerCase().replace(/[’']/g,' ').match(/[a-záéíóúüñ]+/g)||[];
+const norm=p=>' '+toks(p).join(' ')+' ';
+const fmt=s=>Math.floor(Math.abs(s)/60)+':'+String(Math.abs(s)%60).padStart(2,'0');
+const pl=(x,s,p)=>x+' '+(x===1?s:p);
+const LV=['','Keep working','Good','Strong'];
+const rangeTxt=l=>l.from?`ACTFL ${l.from} → ${l.target}`:`ACTFL ${l.target}`;
+for(const k in G){if(G[k].re)G[k].re=ub(G[k].re,'i');if(G[k].extra)G[k].extra=ub(G[k].extra,'i');if(G[k].both2)G[k].both2=G[k].both2.map(r=>ub(r,'i'))}
+
+/* vocabulary matching: every form of a word counts */
+const ART=new Set(['el','la','los','las','un','una','unos','unas']);
+const IRR={ir:'(?:ir|voy|vas|va|vamos|van|fui|fue|fuimos|fueron|iba|iban|íbamos|iré|irá|iremos|irán|vaya|vayan)',hacer:'(?:hacer|hago|haces|hace|hacemos|hacen|hice|hizo|hicimos|hicieron|hacía|hacían|haré|hará|haremos|harán|haga|hagan|haciendo|hecho)',tener:'(?:tener|tengo|tienes|tiene|tenemos|tienen|tuve|tuvo|tuvimos|tuvieron|tenía|tenían|tendré|tendrá|tendremos|tendrán|tenga|tengan)',salir:'(?:salir|salgo|sales|sale|salimos|salen|salí|salió|salieron|salía|saldré|saldrá|salga)',jugar:'(?:jugar|juego|juegas|juega|jugamos|juegan|jugué|jugó|jugaron|jugaba|jugaban|jugaré|jugará|juegue)',ver:'(?:ver|veo|ves|ve|vemos|ven|vi|vio|vimos|vieron|veía|veían|veré|verá|visto)',ser:'(?:ser|soy|eres|es|somos|son|fui|fue|era|eran|seré|será|sea)',estar:'(?:estar|estoy|estás|está|estamos|están|estuve|estuvo|estaba|estaban|estaré|esté)',dar:'(?:dar|doy|das|da|damos|dan|di|dio|daba|daré|dé)',poner:'(?:poner|pongo|pones|pone|ponemos|ponen|puse|puso|ponía|pondré|ponga)',decir:'(?:decir|digo|dices|dice|decimos|dicen|dije|dijo|dijeron|decía|diré|diga|dicho)',querer:'(?:querer|quiero|quieres|quiere|queremos|quieren|quise|quiso|quería|querré|quiera)'};
+const AREND='(?:o|as|a|amos|an|é|aste|ó|aron|aba|abas|ábamos|aban|ar|ando|ado|ada|ados|adas|aré|arás|ará|aremos|arán|aría|arías|aríamos|arían|e|es|emos|en|ara|aras|aran|ase|arme|arte|arse|arnos|ándome|ándose)';
+const ERIREND='(?:o|es|e|emos|imos|en|í|iste|ió|imos|ieron|ía|ías|íamos|ían|er|ir|iendo|ido|ida|idos|idas|eré|erá|eremos|erán|iré|irá|iremos|irán|ería|iría|a|as|amos|an|iera|ieran|erme|erte|erse|irme|irte|irse|ernos|irnos|yendo|yó|yeron)';
+const vstem=st=>st.replace(/e([^aeiouáéíóú]*)$/,'(?:e|ie|i)$1').replace(/o([^aeiouáéíóú]*)$/,'(?:o|ue|u)$1');
+const VC={};
+function vre(entry){
+ if(VC[entry])return VC[entry];
+ let w=toks(entry);if(w.length>1)w=w.filter((x,i)=>!(i===0&&ART.has(x)));
+ const parts=w.map(x=>{
+  if(IRR[x])return IRR[x];
+  if(/(arse|erse|irse)$/.test(x)&&x.length>=6){const st=x.slice(0,-4),e=x.slice(-4,-2);return '(?:(?:me|te|se|nos)\\s+)?'+vstem(st)+(e==='ar'?AREND:ERIREND)}
+  if(/(ar|er|ir)$/.test(x)&&x.length>=5){const st=x.slice(0,-2),e=x.slice(-2);return vstem(st)+(e==='ar'?AREND:ERIREND)}
+  const base=x.replace(/(os|as|es|o|a|s)$/,'');
+  return (base.length>=3?base:x)+'(?:o|a|os|as|es|s|e)?';
+ });
+ const re=new RegExp('\\b'+parts.join('\\s+(?:(?:el|la|los|las|un|una|de|del|al|a|en|con|por)\\s+)?')+'\\b');
+ return VC[entry]=ub(re,'i');
+}
+const vhas=(entry,joined)=>vre(entry).test(joined);
+
+/* tense finder (Spanish) */
+function tense(tok){
+ const r={'Pretérito':[],'Imperfecto':[],'Futuro':[],'Condicional':[],'Pretérito perfecto':[],'Pluscuamperfecto':[],'Imperfecto de subjuntivo':[]};
+ const NI='día días policía mayoría minoría energía alegría compañía categoría garantía armonía poesía melodía fantasía tía tías todavía vía'.split(' ');
+ const NE='qué café bebé sé porqué también josé'.split(' ');
+ const PI='fue fueron fui fuimos tuvo tuve tuvieron hizo hice hicieron dijo dije dijeron vino vine pudo pude estuvo estuve quiso supo puso dio vio hubo'.split(' ');
+ const PP=/(ado|ido|ados|idos)$|^(hecho|dicho|visto|escrito|puesto|vuelto|abierto|roto|muerto|descubierto)$/;
+ tok.forEach((w,i)=>{const p=tok[i-1]||'',add=k=>{if(!r[k].includes(w))r[k].push(w)},addv=(k,v)=>{if(!r[k].includes(v))r[k].push(v)};
+  if(['he','has','ha','hemos','han'].includes(p)&&PP.test(w))return addv('Pretérito perfecto',p+' '+w);
+  if(['había','habías','habíamos','habían'].includes(p)&&PP.test(w))return addv('Pluscuamperfecto',p+' '+w);
+  if(['había','habían','habías','habíamos'].includes(w)&&PP.test(tok[i+1]||''))return;
+  if(w.length>4&&/(ría|rías|ríamos|rían)$/.test(w)&&!NI.includes(w)&&!/(ería|grafía|logía)$/.test(w))return add('Condicional');
+  if(w.length>3&&/(ré|rás|rá|remos|rán)$/.test(w))return add('Futuro');
+  if(w.length>4&&/(iera|ieras|iéramos|ieran|ara|aras|áramos|aran)$/.test(w)&&!['para','cara','clara','afuera','mientras'].includes(w))return add('Imperfecto de subjuntivo');
+  if(['era','eras','éramos','eran','iba','ibas','íbamos','iban'].includes(w)||w.length>4&&/(aba|abas|ábamos|aban)$/.test(w))return add('Imperfecto');
+  if(w.length>3&&/(ía|ías|íamos|ían)$/.test(w)&&!NI.includes(w)&&!/(logía|grafía|nomía|sofía|ería)$/.test(w))return add('Imperfecto');
+  if(PI.includes(w)||w.length>5&&/(aron|ieron)$/.test(w)||w.length>3&&/[^aeiou]ó$/.test(w)||w.length>3&&/é$/.test(w)&&!NE.includes(w))add('Pretérito');
+ });return r}
+
+/* does the text show this grammar point? returns example words or [] */
+function findG(k,low,ten){
+ const g=G[k];if(!g)return[];
+ if(g.both)return g.both.every(x=>findG(x,low,ten).length)?g.both.flatMap(x=>findG(x,low,ten).slice(0,1)):[];
+ if(g.both2)return g.both2.every(r=>r.test(low))?g.both2.map(r=>low.match(r)[0]):[];
+ let out=[];
+ if(g.tense)out=(ten[g.tense]||[]).slice(0,3);
+ if(g.extra){const m=low.match(new RegExp(g.extra.source,'giu'));if(m)out=[...new Set([...out,...m])].slice(0,3)}
+ if(g.re){const m=low.match(new RegExp(g.re.source,'giu'));if(m)out=[...new Set(m.map(x=>x.trim()))].slice(0,3)}
+ return out;
+}
+
+/* ---------- state ---------- */
+let lv=store.get('voz.lv',1);if(!LEVELS.find(l=>l.id===lv))lv=1;
+let mode=store.get('voz.mode','pres');if(!['pres','conv'].includes(mode))mode='pres';
+let tid=store.get('voz.t.'+lv,null);
+let qi=0,secs=0,take=0,tick=null,last=null,showEn=null;
+const L=()=>LEVELS.find(l=>l.id===lv);
+const topics=()=>TOPICS.filter(t=>t.lv===lv);
+const T=()=>topics().find(t=>t.id===tid)||topics()[0];
+const order=TOPICS.map(t=>t.id);
+const learned=()=>{const i=order.indexOf(T().id);const s=new Set();TOPICS.slice(0,i+1).forEach(t=>t.g.forEach(x=>s.add(x)));return s};
+const transFor=n=>{let a=[];for(let i=1;i<=n;i++)a=a.concat(TRANS[i]);return a};
+const phr=(o,n)=>{let a=[];for(let i=1;i<=n;i++)a=a.concat(o[i]);return a};
+const presWords=()=>Math.round(T().secs*L().wps);
+const sampleFor=()=>mode==='pres'?SAMPLES[T().id]||null:null;
+const isSample=()=>sampleFor()!==null&&$('tx').value===sampleFor();
+
+/* ---------- render ---------- */
+function renderTop(){
+ const l=L(),t=T();
+ $('levels').innerHTML=LEVELS.map(x=>`<button type="button" data-lv="${x.id}" aria-pressed="${x.id===lv}">${x.name}</button>`).join('');
+ $('modes').innerHTML=[['pres','Presentation'],['conv','Conversation']].map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${n}</button>`).join('');
+ $('sub').textContent=mode==='pres'?'Speaking studio · Read the prompt, plan, record, and check your vocabulary, organization, linking words and grammar.':'Speaking studio · Answer four questions like a real conversation, then check how fully you answered.';
+ $('lvlMeta').textContent=`${l.book} · ${l.from?'This year: ':'Goal for this level: '}${rangeTxt(l)}`;
+ $('chips').innerHTML=topics().map(x=>`<button type="button" class="chip" data-t="${x.id}" aria-pressed="${x.id===t.id}"><small>${esc(x.unit)} · ${esc(x.pais)}</small><span lang="es">${esc(x.title)}</span></button>`).join('');
+ $('pUnit').textContent=`${t.unit} · ${t.title}`;
+ const ans=l.conv;
+ $('pTime').textContent=mode==='pres'?`Speak: ${fmt(t.secs)}`:`Answer: ${ans} seconds each`;
+ $('pPrep').textContent=mode==='pres'?`Plan: ${fmt(t.prep)}`:`4 questions`;
+ const en=showEn??(lv<=2);
+ if(mode==='pres'){
+  $('qn').hidden=true;$('pText').hidden=false;$('pText').className='ptext';$('pText').textContent=t.p;
+  $('pEn').textContent=t.en;$('pEn').hidden=!en;
+  $('inc').innerHTML=`<li style="background:none;border:0;padding-left:0;color:#9bc4e2" lang="en">Include:</li>`+t.inc.map(x=>`<li>${esc(x)}</li>`).join('');$('inc').hidden=false;
+ }else{
+  $('qn').hidden=false;$('qn').textContent=`Question ${qi+1} of 4`;$('pText').hidden=true;
+  $('pText').className='qtext';$('pText').textContent=t.q[qi];
+  $('pEn').hidden=true;$('inc').hidden=false;
+  $('inc').innerHTML=`<li style="background:none;border:0;padding-left:0;color:#9bc4e2" lang="en">Every answer:</li>`+l.qa.map(x=>`<li lang="en">${esc(x[0])}</li>`).join('');
+ }
+ $('toggleEn').hidden=mode!=='pres';$('toggleEn').textContent=en?'Hide English':'Show English';
+ $('prep').hidden=mode!=='pres';$('redo').hidden=mode!=='conv';$('prevQ').hidden=mode==='pres'||qi===0;$('nextQ').hidden=mode==='pres';
+ $('nextQ').textContent=qi<3?'Next question →':'Back to question 1';
+ $('goal').textContent=mode==='pres'?'/ '+fmt(t.secs):'left';
+ $('txNote').textContent=mode==='pres'
+  ?'Read your transcript and fix anything that’s different from what you said. The computer sometimes “fixes” your mistakes for you.'
+  :'Each answer starts with [Q1], [Q2], [Q3] or [Q4]. If you type instead of speaking, add those labels yourself.';
+ $('scafH').textContent=mode==='pres'?'How to build your presentation':'How to answer each question';
+ const st=mode==='pres'?l.steps:l.qa;
+ $('steps').innerHTML=st.map(([a,b])=>`<div class="step"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
+ $('starters').innerHTML=t.inc.map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+ const prev=new Set(transFor(lv-1));
+ $('conn').innerHTML=transFor(lv).map(c=>`<span class="tag${prev.has(c)?'':' new'}">${esc(c)}</span>`).join('');
+ $('vocab').innerHTML=(t.v.length>36?t.v.slice(0,36).map(x=>`<span class="tag">${esc(x)}</span>`).join('')+`<details style="width:100%"><summary class="note" style="cursor:pointer;margin:6px 0">Show all ${t.v.length} words</summary><div class="cn">${t.v.slice(36).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></details>`:t.v.map(x=>`<span class="tag">${esc(x)}</span>`).join(''));
+ checkAudio();renderTimeline();renderGemini();
+}
+function renderTimeline(){
+ const i=order.indexOf(T().id);
+ $('tline').innerHTML=LEVELS.map(l=>`<div class="tcol"><h3>${l.name}</h3><p class="tg">${l.from?'This year: ':'Goal: '}${rangeTxt(l)}</p>${TOPICS.filter(t=>t.lv===l.id).map(t=>{const j=order.indexOf(t.id);const c=j<i?'done':j===i?'now':'later';return `<button type="button" class="tstop ${c}" data-jump="${t.id}"><b lang="es">${esc(t.title)}</b><span>${t.g.map(k=>esc(G[k].n)).join(' · ')}</span></button>`}).join('')}</div>`).join('');
+}
+
+/* ---------- analysis ---------- */
+function splitQA(text){
+ const parts=text.split(/\[Q([1-4])\]/);
+ if(parts.length<3)return [text.trim()].filter(Boolean);
+ const out=['','','',''];for(let i=1;i<parts.length;i+=2)out[+parts[i]-1]+=(parts[i+1]||'').trim()+' ';
+ return out.map(s=>s.trim());
+}
+function analyze(text){
+ const l=L(),t=T(),clean=text.replace(/\[Q[1-4]\]/g,' ');
+ const low=clean.toLowerCase().replace(/[’']/g,'’'),tok=toks(clean),joined=' '+tok.join(' ')+' ';
+ const has=p=>joined.includes(norm(p));
+ const n=tok.length,uniq=new Set(tok).size,ten=tense(tok);
+ const trans=transFor(lv).filter(has);
+ const vocab=[...t.v,...(t.vc||[])].filter(e=>vhas(e,joined));
+ const idx=order.indexOf(t.id),mine=new Set(t.v.map(x=>x.toLowerCase()));
+ const earlier=[...new Set(TOPICS.slice(0,idx).filter(x=>x.lv<=lv).flatMap(x=>x.v))].filter(e=>!mine.has(e.toLowerCase())&&e.length>3&&vhas(e,joined)).slice(0,12);
+ const goals=t.g.map(k=>({k,found:findG(k,low,ten)}));
+ const gotG=goals.filter(x=>x.found.length).length;
+ const a={n,uniq,trans,vocab,earlier,goals,ten,low,tok,has};
+ const vl=(v,lo,hi)=>v>=hi?3:v>=lo?2:1;
+ if(mode==='pres'){
+  const first=' '+tok.slice(0,Math.max(12,Math.round(n*.25))).join(' ')+' ',lastw=' '+tok.slice(-Math.max(12,Math.round(n*.25))).join(' ')+' ';
+  const op=phr(OPEN,lv).some(p=>first.includes(norm(p))),cl=phr(CLOSE,lv).some(p=>lastw.includes(norm(p)));
+  const mid=trans.length>=1;
+  a.org={op,cl,mid};
+  const target=presWords();
+  a.wpm=secs>10?Math.round(n/(secs/60)):null;
+  a.ind=[
+   ['Length',vl(n/target,.6,.9),`${n} words (aim for about ${target})`],
+   ['Unit vocabulary',vl(vocab.length,Math.ceil(l.vocab/2),l.vocab),`${pl(vocab.length,'word','words')} from this unit (aim for ${l.vocab}+)`],
+   ['Organization',[op,mid,cl].filter(Boolean).length||1,`${op?'✓':'✗'} opening · ${mid?'✓':'✗'} linked middle · ${cl?'✓':'✗'} closing`],
+   ['Linking words',vl(trans.length,Math.ceil(l.trans/2),l.trans),`${pl(trans.length,'linking word','linking words')} (aim for ${l.trans}+)`],
+   ['Grammar goals',vl(gotG/goals.length,.5,1),`${gotG} of ${goals.length} grammar goals for this unit`]
+  ];
+ }else{
+  const ans=splitQA(text).slice(0,4),wc=ans.map(s=>toks(s).length);
+  const full=wc.filter(c=>c>=l.ansWords).length;
+  const going=ans.filter(s=>{const j=norm(s);return [' porque ',' por eso ',' por ejemplo ',' y tú ',' y usted ',' ya que ',' además '].some(p=>j.includes(p))}).length;
+  a.wc=wc;
+  a.ind=[
+   ['Full answers',full>=4?3:full>=2?2:1,`${full} of 4 answers have ${l.ansWords}+ words`],
+   ['Keeping it going',going>=3?3:going>=1?2:1,`${going} of 4 answers add a reason, an example or “¿Y tú?”`],
+   ['Unit vocabulary',vl(vocab.length,Math.ceil(l.vocab/2),l.vocab),`${pl(vocab.length,'word','words')} from this unit (aim for ${l.vocab}+)`],
+   ['Linking words',vl(trans.length,Math.ceil(l.transC/2),l.transC),`${pl(trans.length,'linking word','linking words')} (aim for ${l.transC}+)`],
+   ['Grammar goals',vl(gotG/goals.length,.5,1),`${gotG} of ${goals.length} grammar goals for this unit`]
+  ];
+ }
+ const cult=CULT.filter(has).length,eng=tok.some(w=>['like','so','um','uh','yeah','okay','ok','because','the','and'].includes(w));
+ const iv=k=>(a.ind.find(x=>x[0]===k)||[0,1])[1];
+ const pick=(v,stretch)=>lv===2?Math.max(0,v-1):(v<2?0:(v===3&&stretch?2:1));
+ const kinds=Object.values(ten).filter(x=>x.length).length;
+ if(mode==='pres'){
+  const tgt=presWords();
+  a.sug={task:pick(Math.min(iv('Length'),iv('Grammar goals')),n>=tgt*1.25&&kinds>=lv),
+   org:pick(Math.min(iv('Organization'),iv('Linking words')),trans.length>=l.trans+2),
+   lang:eng?0:pick(iv('Grammar goals'),kinds>=lv+1),
+   vocab:pick(iv('Unit vocabulary'),vocab.length>=l.vocab+4),
+   cult:cult>=3?2:cult>=1||lv===1?1:0,
+   deliv:eng?0:1};
+ }else{
+  a.sug={task:pick(Math.min(iv('Full answers'),iv('Keeping it going')),iv('Full answers')===3&&iv('Keeping it going')===3&&kinds>=lv),
+   org:pick(iv('Full answers'),trans.length>=l.transC+2),
+   lang:eng?0:pick(iv('Grammar goals'),kinds>=lv+1),
+   vocab:pick(iv('Unit vocabulary'),vocab.length>=l.vocab+4),
+   deliv:eng?0:pick(iv('Keeping it going'),false),
+   cult:cult>=3?2:cult>=1||lv===1?1:0};
+ }
+ return a;
+}
+
+/* ---------- self-check rubric ---------- */
+const rk=()=>`voz.self.${T().id}.${mode}`;
+function rubricRows(){return RUB[mode==='pres'?'pres':'conv']}
+function colNames(){const c=COLS[lv],lab=COLLAB[lv];return c.map((x,i)=>[lab[i],x])}
+function renderRubric(){
+ const rows=rubricRows(),cols=colNames(),self=store.get(rk(),{}),sug=last&&last.sug||null;
+ $('rbIntro').textContent=`${L().from?`In ${L().name}, you grow from ACTFL ${L().from} toward ${L().target} over the year.`:`Your goal in ${L().name} is ACTFL ${L().target}.`} For each row, tap the box that sounds most like your ${mode==='pres'?'presentation':'answers'}.${sug?' “Site’s guess” shows what the checker noticed in your transcript; you decide.':''}`;
+ $('rbGrid').innerHTML=`<div class="rbh"><div></div>${cols.map(([a,b])=>`<div><b>${a}</b>${esc(SUB[b])}</div>`).join('')}</div>`+rows.map(r=>`<div class="rbr"><div class="rbn"><b>${esc(r.n)}</b><span>ACTFL: ${esc(r.act)} · AP: ${esc(r.ap)}</span></div>${cols.map(([a,b],i)=>`<button type="button" class="rbc" data-row="${r.k}" data-col="${i}" aria-pressed="${self[r.k]===i}"><span class="lvtag">${a} · ${esc(SUB[b])}</span>${esc(r.d[b])}${sug&&sug[r.k]===i?'<span class="gs">Site’s guess</span>':''}</button>`).join('')}</div>`).join('');
+ const picked=rows.filter(r=>self[r.k]!==undefined),atGoal=picked.filter(r=>self[r.k]>=GOALCOL[lv]).length;
+ $('rbSum').textContent=picked.length?`Your self-check: ${atGoal} of ${rows.length} rows at your ${L().from?'end-of-year goal':'goal'} or beyond${picked.length<rows.length?` (${rows.length-picked.length} not rated yet)`:''}.`:'Tap one box in each row to rate yourself.';
+}
+function selfText(){
+ const rows=rubricRows(),cols=colNames(),self=store.get(rk(),{});
+ return rows.map(r=>`${r.n}: ${self[r.k]!==undefined?cols[self[r.k]][0]+' ('+SUB[cols[self[r.k]][1]]+')':'not rated'}`).join('; ');
+}
+function rubricText(){
+ const cols=colNames();
+ return `Columns: ${cols.map(([a,b])=>a+' = '+SUB[b]).join(' | ')}\n`+rubricRows().map(r=>`- ${r.n} (ACTFL ${r.act}; AP ${r.ap}): ${cols.map(([a,b])=>SUB[b]+': '+r.d[b]).join(' | ')}`).join('\n');
+}
+$('rbGrid').addEventListener('click',e=>{const b=e.target.closest('.rbc');if(!b)return;const self=store.get(rk(),{});const k=b.dataset.row,c=+b.dataset.col;if(self[k]===c)delete self[k];else self[k]=c;store.set(rk(),self);renderRubric()});
+
+function renderFeedback(){
+ const text=$('tx').value.trim();
+ if(!text){last=null;renderRubric();$('lvBand').hidden=true;$('ans').hidden=true;$('big').innerHTML='';$('ind').innerHTML='<p class="note">Speak or type your answer, then press “Check my speaking.”</p>';$('detail').innerHTML='';last=null;return}
+ const a=analyze(text),l=L(),t=T();last=a;
+ const S=s=>`<span class="tl" lang="es">${esc(s)}</span>`;
+ $('ans').hidden=mode!=='conv';
+ if(mode==='conv')$('ans').innerHTML=[0,1,2,3].map(i=>`<div><b>${a.wc[i]??0}</b>words in Q${i+1}</div>`).join('');
+ $('big').innerHTML=[[a.n,'words'],[a.uniq,'different words'],...(mode==='pres'&&a.wpm?[[a.wpm,'words per minute']]:[]),[a.vocab.length,'unit words']].map(([v,x])=>`<div><b>${v}</b>${x}</div>`).join('');
+ $('ind').innerHTML=a.ind.map(([k,v,d])=>`<div class="ir"><div><b>${k}</b><div class="note">${esc(d)}</div></div><div class="bar">${[1,2,3].map(i=>`<span class="${i<=v?'f':''}"></span>`).join('')}</div><div class="lvl">${LV[v]}</div></div>`).join('')+`<p class="note" style="margin:0">Practice only, not a grade. ${l.from?'This year: ':'Your goal this year: '}${esc(rangeTxt(l))}.</p>`;
+ let h=`<div class="box"><h3>Grammar goals for this unit</h3><div class="goals">${a.goals.map(g=>`<span class="goal${g.found.length?' ok':''}"><i>${g.found.length?'✓':'○'}</i>${esc(G[g.k].n)}${g.found.length?`: ${S(g.found.slice(0,2).join(', '))}`:''}</span>`).join('')}</div><p class="note">✓ means we spotted it. Double-check that you used it correctly.</p></div>`;
+ h+=`<div class="box"><h3>What you’re already doing well</h3><ul class="cl">`+
+  (a.vocab.length?`<li>Unit words: ${S(a.vocab.filter(x=>t.v.includes(x)).slice(0,12).join(', '))}</li>`:'')+
+  (a.earlier.length?`<li>Words you already know from earlier units: ${S(a.earlier.join(', '))}</li>`:'')+
+  (a.trans.length?`<li>Linking words: ${S(a.trans.join(', '))}</li>`:'')+
+  (mode==='pres'&&a.org.op?`<li>You had a clear opening.</li>`:'')+
+  (mode==='pres'&&a.org.cl?`<li>You had a clear closing.</li>`:'')+`</ul></div>`;
+ const eng=[...new Set(a.tok.filter(w=>['like','so','um','uh','umm','yeah','okay','ok','because','the','and','actually','basically'].includes(w)))];
+ if(eng.length)h+=`<div class="box"><h3>Fix these</h3><ul class="cl"><li>English words: <span class="fix">${esc(eng.join(', '))}</span>. Pause instead, or say <span lang="es">“pues…”</span> or <span lang="es">“bueno…”</span>.</li></ul></div>`;
+ const next=a.ind.filter(x=>x[1]<3).sort((x,y)=>x[1]-y[1])[0];
+ const tips={'Length':'Add one more detail or example to each idea.','Unit vocabulary':'Use three new words from the unit vocabulary below.','Organization':'Start with an opening sentence and finish with a closing one.','Linking words':'Connect your sentences with two new linking words.','Grammar goals':'Try the grammar goal marked ○ in one new sentence.','Full answers':`Give every answer at least ${l.ansWords} words: answer, then add a detail.`,'Keeping it going':'After each answer, add “porque…” or “por ejemplo…”, or ask “¿Y tú?”'};
+ if(next)h+=`<div class="box"><h3>Your goal for next time</h3><p style="margin:0">${esc(tips[next[0]])}</p></div>`;
+ $('detail').innerHTML=h;
+ const ups=nextSteps(a);$('lvBand').hidden=!ups;$('lvList').innerHTML=ups;
+ renderRubric();
+}
+
+/* level-appropriate next steps, never above the student’s level */
+const RULES=[
+ [/\bpero\b/,3,'Linking word','Try a stronger word for “but.”','Sin embargo, …'],
+ [/\bporque\b/,3,'Linking word','Try another way to say “because.”','…, ya que…'],
+ [/\btambién\b/,2,'Linking word','Use “además” to add a new idea.','Además, …'],
+ [/\bentonces\b/,2,'Linking word','Use “por eso” to show a result.','Por eso, …'],
+ [/\b(creo|pienso) que\b/,'upto3','Opinion','Start your opinion with a set phrase.','En mi opinión, …'],
+ [/\bes (muy )?(importante|necesario|bueno)\b(?! que)/,'subjNoun','Subjunctive','Add “que” and a subjunctive verb.','Es importante que las familias hablen español en casa.'],
+ [/\bsi\s+(\S+)/,'pastSubj','“If” sentence','Make it imaginary: si + past subjunctive, then the conditional.','Si pudiera viajar, iría a México.',w=>!/(ra|ras|ramos|ran|se|ses|sen)$/.test(w)],
+ [/\b(voy|va|vamos|van) a\s+\S+r\b/,'future','Future','Try the future tense instead of “ir a + verb.”','Viajaré… / Será…'],
+ [/\bmuy\s+(bueno|buena|bonito|bonita|grande|interesante|divertido|divertida)\b/,3,'Word choice','Replace “muy + adjective” with one stronger word.','increíble, fantástico, impresionante'],
+ [/\b(bueno|buena)\b/,2,'Word choice','Try a more precise word than “bueno/a.”','excelente, genial, sabroso (for food)'],
+ [/\bcosas?\b/,2,'Word choice','Name the thing exactly instead of saying “cosa.”','la tradición, el plato, el lugar…']
+];
+for(const r of RULES)r[0]=ub(r[0],'i');
+function nextSteps(a){
+ const l=L(),t=T(),lr=learned(),text=$('tx').value.replace(/\[Q[1-4]\]/g,' ').replace(/\s+/g,' ');
+ const ok=need=>need==='upto3'?lv<=3:typeof need==='number'?lv>=need:lr.has(need);
+ const cards=[];
+ for(const [re,need,cat,tip,model,chk] of RULES){
+  if(cards.length>=4||!ok(need))continue;
+  const m=text.match(re);if(!m)continue;
+  if(chk&&!chk((m[m.length-1]||'').toLowerCase()))continue;
+  const i=m.index,s=Math.max(0,text.lastIndexOf(' ',Math.max(0,i-60))),e=text.indexOf(' ',Math.min(text.length,i+m[0].length+60));
+  const pre=(s>0?'…':'')+text.slice(s,i).trimStart(),post=text.slice(i+m[0].length,e<0?text.length:e)+(e>0?'…':'');
+  cards.push(`<li><span class="cat">You said</span><q lang="es">${esc(pre)}<mark>${esc(m[0])}</mark>${esc(post)}</q><ul class="cl"><li><b>${esc(cat)}:</b> ${esc(tip)} <span class="try" lang="es">→ ${esc(model)}</span></li></ul></li>`);
+ }
+ const tries=[];
+ a.goals.filter(g=>!g.found.length).slice(0,2).forEach(g=>tries.push(`<li><b>${esc(G[g.k].n)}:</b> <span class="try" lang="es">${esc(G[g.k].ex)}</span></li>`));
+ const nt=transFor(lv).filter(x=>!a.trans.includes(x));
+ const newFirst=[...TRANS[lv].filter(x=>nt.includes(x)),...nt].slice(0,3);
+ if(newFirst.length)tries.push(`<li><b>Linking words to try:</b> <span class="try" lang="es">${esc(newFirst.join(' · '))}</span></li>`);
+ const pj=' '+toks(t.p+' '+t.inc.join(' ')+' '+t.q.join(' ')).join(' ')+' ';
+ const unused=t.v.filter(x=>!a.vocab.includes(x));
+ const nv=[...unused.filter(x=>toks(x).some(w=>w.length>3&&pj.includes(' '+w.slice(0,Math.max(4,w.length-2))))),...unused].filter((x,i,arr)=>arr.indexOf(x)===i).slice(0,5);
+ if(nv.length)tries.push(`<li><b>Unit words to add:</b> <span class="try" lang="es">${esc(nv.join(' · '))}</span></li>`);
+ if(mode==='pres'&&a.org&&!a.org.op)tries.push(`<li><b>Opening:</b> <span class="try" lang="es">${esc(lv<=1?'Hola, me llamo… Hoy voy a hablar de…':lv===2?'En esta presentación, quiero hablar de…':lv===3?'Hoy voy a hablar de tres aspectos: …':'Hoy voy a explicar tres ideas sobre…')}</span></li>`);
+ if(mode==='pres'&&a.org&&!a.org.cl)tries.push(`<li><b>Closing:</b> <span class="try" lang="es">${esc(lv<=1?'Eso es todo. ¡Gracias!':lv===2?'Para terminar, … ¡Gracias!':lv===3?'Para concluir, …':'En definitiva, …')}</span></li>`);
+ if(!cards.length&&!tries.length)return'';
+ return `<ul class="up">${cards.join('')}${tries.length?`<li class="addc"><span class="cat">Try adding next time</span><ul class="cl">${tries.join('')}</ul></li>`:''}</ul>`;
+}
+
+/* ---------- Gemini prompts ---------- */
+function gemCore(kind,fill){
+ const l=L(),t=T(),pres=kind==='pres';
+ const head=`You are a kind, encouraging high school Spanish teacher. I am a ${l.name} student. ${l.from?`This year I am progressing from ACTFL ${l.from} toward ${l.target}`:`My goal this year is ACTFL ${l.target}`} in ${pres?'presentational':'interpersonal'} speaking.
+Topic: ${fill?t.title+' ('+t.unit+')':'[unit and topic]'}
+${pres?'Prompt: '+(fill?t.p:'[paste the prompt]'):'Questions I answered:\n'+(fill?t.q.map((q,i)=>`Q${i+1}: ${q}`).join('\n'):'[paste the questions]')}
+Grammar goals for this unit: ${fill?t.g.map(k=>G[k].n).join('; '):'[grammar goals]'}
+
+Self-check rubric for my level (based on ACTFL Proficiency Guidelines 2024 and the ACTFL Performance Descriptors, ${pres?'presentational':'interpersonal'} mode):
+${rubricTextFor(kind)}
+${fill?'\nMy own self-check: '+selfTextFor(kind)+'\n':''}
+Below is the transcript of my recording. Speech recognition made it, so ignore spelling and punctuation.
+Give me practice feedback (not a grade) in simple, student-friendly English, with Spanish examples:
+1. For each rubric row, tell me which column my ${pres?'presentation':'answers'} match best right now and why, quoting my words.${fill?' Say where you agree or disagree with my self-check.':''}
+2. For the two weakest rows, give one specific step to move up a column, with an example in Spanish at my level.
+3. ${pres?'Organization and linking words: suggest a better opening or closing sentence and 2 or 3 linking words I could add, each in one of my own sentences.':'For each answer, show one way to add more: a reason with “porque,” an example, or a question back like “¿Y tú?”. Then give me two follow-up questions in Spanish I could ask.'}
+4. Grammar: check my grammar goals. Quote one or two of my sentences and show a corrected or stronger version. Only use grammar from my level or earlier.
+5. One goal for my next recording.
+Keep it short and encouraging.
+
+${pres?'My transcript':'My answers'}:
+"${fill?$('tx').value.trim():'[paste your transcript here]'}"`;
+ return head;
+}
+function rubricTextFor(kind){const m=mode;mode=kind==='pres'?'pres':'conv';const r=rubricText();mode=m;return r}
+function selfTextFor(kind){const m=mode;mode=kind==='pres'?'pres':'conv';const r=selfText();mode=m;return r}
+function gemPres(fill){return gemCore('pres',fill)}
+function gemInt(fill){return gemCore('conv',fill)}
+function renderGemini(){$('gpPres').textContent=gemPres(false);$('gpInt').textContent=gemInt(false)}
+function copy(text,msg){
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Select the text and copy it.')}ta.remove()};
+ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(fb):fb();
+}
+$('gCopyPres').addEventListener('click',()=>{if(!$('tx').value.trim()){toast('Record or type your answer first.');return}copy(gemPres(true),'Copied. Open Gemini and paste.')});
+$('gCopyInt').addEventListener('click',()=>{if(!$('tx').value.trim()){toast('Record or type your answers first.');return}copy(gemInt(true),'Copied. Open Gemini and paste.')});
+$('gCopyPresBlank').addEventListener('click',()=>copy(gemPres(false),'Blank prompt copied.'));
+$('gCopyIntBlank').addEventListener('click',()=>copy(gemInt(false),'Blank prompt copied.'));
+
+/* ---------- question audio (ElevenLabs files, when uploaded) ---------- */
+let qAudio=null;
+let audioOK=false;
+function checkAudio(){
+ qAudio=null;audioOK=false;$('listen').hidden=true;$('listen').textContent='▶ Listen to the question';if(mode!=='conv')return renderHint();
+ const f=`${T().id}-q${qi+1}.mp3`,tries=['audio/'+f,f],want=f;
+ const use=src=>{if(mode!=='conv'||!`${T().id}-q${qi+1}.mp3`.endsWith(want))return;const a=new Audio(src);a.preload='auto';qAudio=a;audioOK=true;$('listen').hidden=false;renderHint()};
+ const probe=i=>{if(i>=tries.length){renderHint();return}
+  fetch(tries[i],{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))use(tries[i]);else probe(i+1)}).catch(()=>{
+   const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>use(tries[i]);a.onerror=()=>probe(i+1);a.src=tries[i];});
+ };
+ probe(0);renderHint();
+}
+/* question text is hidden until the student needs it */
+const shown={};
+const qKey=()=>`${T().id}-${qi}`;
+function answered(){const m=$('tx').value.match(new RegExp('\\[Q'+(qi+1)+'\\]([^\\[]*)'));return !!(m&&toks(m[1]).length>=2)}
+function renderHint(){
+ if(mode!=='conv'){$('hint').hidden=true;return}
+ const vis=!audioOK||shown[qKey()];
+ $('pText').hidden=!vis;
+ const locked=lv>=3&&!answered()&&!shown[qKey()];
+ $('hint').hidden=!audioOK;
+ $('hint').disabled=locked;
+ $('hint').textContent=vis?'Hide the question':locked?'🔒 Answer first, then see the question':'Show the question (hint)';
+ $('qn').textContent=`Question ${qi+1} of 4`+(vis?'':lv>=3?' · Listen and answer without reading':' · Listen first; peek only if you need to');
+}
+$('hint').addEventListener('click',()=>{shown[qKey()]=!shown[qKey()];renderHint()});
+$('listen').addEventListener('click',()=>{
+ if(!qAudio)return;unlockAudio();
+ if(!qAudio.paused){qAudio.pause();setStatus('Ready','');$('listen').textContent='▶ Listen to the question';return}
+ if(dict&&state!=='idle')dict.stop().catch(()=>{});
+ qAudio.currentTime=0;setStatus('Listen…','listening');$('listen').textContent='■ Stop';
+ qAudio.onended=()=>{$('listen').textContent='▶ Listen again';yourTurn()};
+ qAudio.play().catch(()=>{setStatus('Ready','');toast('Couldn’t play the audio.')});
+});
+function yourTurn(){
+ beep('go');setStatus('Your turn: press the mic','ready');
+ if(dict&&dict.auto&&state==='idle'){setTimeout(()=>{if(state==='idle')startRec()},350)}
+}
+
+/* ---------- drafts ---------- */
+const dk=()=>`voz.draft.${T().id}.${mode}`;
+function loadDraft(){
+ const d=store.get(dk(),null);
+ if(d!==null){$('tx').value=d.t;secs=d.s||0}
+ else if(sampleFor()){$('tx').value=sampleFor();secs=Math.round(T().secs*.9)}
+ else{$('tx').value='';secs=0}
+ $('sampleNote').hidden=!isSample();
+ $('clk').textContent=mode==='pres'?'0:00':'0:'+String(L().conv).padStart(2,'0');
+ $('prepOut').textContent='';$('live').textContent='';clearRec();renderFeedback();
+}
+const saveDraft=()=>store.set(dk(),{t:$('tx').value,s:mode==='pres'?secs:0});
+function refresh(){stopPrep();if(qAudio&&!qAudio.paused)qAudio.pause();setStatus('Ready','');setRing(0);qi=0;tid=T().id;renderTop();loadDraft()}
+$('wave').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${20+Math.round(60*Math.abs(Math.sin(i*0.7)))}%;animation-delay:${(i%7)*0.12}s"></i>`).join('');
+
+/* ---------- controls ---------- */
+$('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;saveDraft();lv=+b.dataset.lv;store.set('voz.lv',lv);tid=store.get('voz.t.'+lv,null);showEn=null;refresh()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;saveDraft();mode=b.dataset.m;store.set('voz.mode',mode);refresh()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;saveDraft();tid=b.dataset.t;store.set('voz.t.'+lv,tid);refresh()});
+function setView(v){document.body.dataset.view=v;document.querySelectorAll('.vtabs [data-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));store.set('voz.view',v)}
+document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;setView(b.dataset.view);scrollTo({top:0})});
+setView(store.get('voz.view','practice')==='tl'?'tl':'practice');
+$('tline').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;saveDraft();setView('practice');const t=TOPICS.find(x=>x.id===b.dataset.jump);lv=t.lv;tid=t.id;store.set('voz.lv',lv);store.set('voz.t.'+lv,tid);showEn=null;refresh();scrollTo({top:0,behavior:'smooth'})});
+$('toggleEn').addEventListener('click',()=>{showEn=!(showEn??(lv<=2));renderTop()});
+$('nextQ').addEventListener('click',()=>{if(qAudio&&!qAudio.paused)qAudio.pause();qi=(qi+1)%4;renderTop();resetClock();setStatus('Ready','')});
+$('prevQ').addEventListener('click',()=>{if(qAudio&&!qAudio.paused)qAudio.pause();qi=Math.max(0,qi-1);renderTop();resetClock();setStatus('Ready','')});
+$('tx').addEventListener('input',()=>{$('sampleNote').hidden=true;saveDraft();renderHint()});
+$('analyze').addEventListener('click',()=>{renderFeedback();$('ind').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('toDoc').addEventListener('click',e=>{
+ const t=$('tx').value.trim();if(!t){e.preventDefault();toast('Record or type your answer first.');return}
+ if(!last)renderFeedback();const d=new Date(),l=L(),tp=T();
+ const doc=`La Voz del Caballero · ${l.name} · ${mode==='pres'?'Presentation':'Conversation'}\n${tp.unit}: ${tp.title} · ${d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}\n${mode==='pres'?'Prompt: '+tp.p:'Questions:\n'+tp.q.map((q,i)=>`Q${i+1}: ${q}`).join('\n')}\n\nMy transcript:\n${t}\n\nPractice results: ${last?last.ind.map(([k,v])=>k+': '+LV[v]).join(' · '):''}\nMy self-check (${rangeTxt(l)}): ${selfText()}\n`;
+ try{navigator.clipboard.writeText(doc).then(()=>toast('Copied! In the new Google Doc, tap and choose Paste.')).catch(()=>{})}catch(_){}
+});
+$('copyTx').addEventListener('click',()=>{const t=$('tx').value.trim();if(!t){toast('Nothing to copy yet.');return}copy(t,'Transcript copied. Paste it into your Google Doc.')});
+function resetClock(){$('clk').textContent=mode==='pres'?'0:00':'0:'+String(L().conv).padStart(2,'0')}
+
+let prepT=null;
+function stopPrep(){if(prepT){clearInterval(prepT);prepT=null}$('prep').textContent='Start prep time';$('prepOut').textContent=''}
+$('prep').addEventListener('click',()=>{
+ if(prepT){stopPrep();return}
+ let left=T().prep;$('prep').textContent='Stop';
+ const show=()=>{$('prepOut').textContent='Planning time: '+fmt(left)+'. Use the sentence starters below.'};show();
+ prepT=setInterval(()=>{left--;show();if(left<=0){clearInterval(prepT);prepT=null;$('prep').textContent='Start prep time';$('prepOut').textContent='Time! Press the mic and start speaking.'}},1000);
+});
+
+/* ---------- recording ---------- */
+let dict=null,state='idle';
+/* sounds, status and progress ring */
+let AC=null;
+function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+function tone(f,t0,d,g=.18){const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,AC.currentTime+t0);v.gain.linearRampToValueAtTime(g,AC.currentTime+t0+.015);v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+d);o.connect(v).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.02)}
+function beep(kind){try{unlockAudio();if(!AC)return;if(kind==='go'){tone(660,0,.12);tone(990,.14,.16)}else{tone(740,0,.14);tone(520,.16,.22)}}catch(e){}}
+function setStatus(t,cls){$('status').querySelector('span').textContent=t;$('rec').classList.remove('ready','listening');if(cls)$('rec').classList.add(cls)}
+function setRing(f){$('rprog').style.strokeDashoffset=String(465*(1-Math.max(0,Math.min(1,f))))}
+function startClock(){
+ clearInterval(tick);setStatus('Recording','');
+ if(mode==='conv'){const tot=L().conv;let left=tot;$('clk').textContent=fmt(left);setRing(0);requestAnimationFrame(()=>setRing(1/tot));
+  tick=setInterval(()=>{left--;$('clk').textContent=fmt(Math.max(left,0));setRing((tot-left+1)/tot);if(left<=0){clearInterval(tick);tick=null;if(dict)dict.stop().catch(()=>{});toast('Time’s up for this answer.')}},1000)}
+ else{take=0;$('clk').textContent='0:00';setRing(0);tick=setInterval(()=>{take++;secs++;$('clk').textContent=fmt(take);setRing(take/T().secs);if(take===T().secs){beep('end');toast('You reached your target time!')}},1000)}
+}
+function stopClock(){clearInterval(tick);tick=null;resetClock();setRing(0);$('goal').textContent=mode==='pres'?`last take ${fmt(take)}`:'left'}
+function startRec(){
+ if(!dict)return;
+ if(isSample()){$('tx').value='';secs=0}
+ if(mode==='conv'){const t=$('tx');t.value=(t.value.trim()?t.value.trim()+'\n':'')+`[Q${qi+1}] `}
+ beep('go');
+ dict.start({language:'es'}).catch(e=>{const c=e&&e.code;setStatus('Ready','');toast(c==='not_granted'?'No microphone permission: type your answer instead.':c==='no_gesture'?'Your turn! Press the mic to answer.':'The microphone couldn’t start. Try again.')});
+}
+$('redo').addEventListener('click',()=>{setTimeout(renderHint,0);
+ if(dict&&state!=='idle')dict.stop().catch(()=>{});
+ const t=$('tx'),re=new RegExp('\\n?\\[Q'+(qi+1)+'\\][^\\[]*','g');t.value=t.value.replace(re,'').trim();
+ stopClock();clearRec();saveDraft();renderFeedback();setStatus('Ready','');toast('Answer '+(qi+1)+' erased. Listen again or press the mic.');
+});
+$('restart').addEventListener('click',()=>{
+ if(dict&&state!=='idle')dict.stop().catch(()=>{});
+ stopClock();take=0;secs=0;$('tx').value='';$('live').textContent='';resetClock();
+ if(mode==='conv'){qi=0;renderTop()}
+ $('goal').textContent=mode==='pres'?'/ '+fmt(T().secs):'left';
+ $('sampleNote').hidden=true;clearRec();saveDraft();renderFeedback();setStatus('Ready','');toast('Ready for a fresh recording.');
+});
+$('clear').addEventListener('click',()=>{if(dict&&state!=='idle')dict.stop().catch(()=>{});$('tx').value='';$('live').textContent='';secs=0;take=0;$('sampleNote').hidden=true;saveDraft();renderFeedback();$('tx').focus();toast('Transcript cleared.')});
+$('mic').addEventListener('click',()=>{
+ unlockAudio();
+ if(!dict){toast('The microphone isn’t available here. Type your answer below.');$('tx').focus();return}
+ if(state!=='idle'){dict.stop().catch(()=>{});return}
+ if(qAudio&&!qAudio.paused)qAudio.pause();
+ startRec();
+});
+let recUrl=null;
+function clearRec(){if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}$('pb').hidden=true;$('playback').removeAttribute('src')}
+function showRecording(b){
+ clearRec();recUrl=URL.createObjectURL(b);$('playback').src=recUrl;
+ const ext=/mp4|aac|m4a/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm',d=new Date();
+ $('dlRec').href=recUrl;$('dlRec').download=`spanish${lv}-${T().id}-${mode}-${d.getMonth()+1}-${d.getDate()}.${ext}`;$('pb').hidden=false;
+}
+function wire(d,hint){
+ dict=d;$('micHint').textContent=hint;
+ d.onPartial(({text})=>{$('live').textContent=text});
+ d.onFinal(({text})=>{setTimeout(renderHint,0);const t=$('tx');t.value=/\s$|\]\s?$/.test(t.value)||!t.value?t.value+text.replace(/^\s+/,''):t.value+text;$('live').textContent='';$('sampleNote').hidden=true;saveDraft();if(state==='idle')renderFeedback()});
+ d.onState(({state:s})=>{state=s;const on=s==='listening';$('rec').classList.toggle('on',on);$('mic').setAttribute('aria-label',on?'Stop':'Start speaking');
+  if(on)startClock();else if(s==='idle'){const was=!!tick;stopClock();if(was)beep('end');setStatus(mode==='conv'&&qi<3?'Done. Next question when you’re ready':'Done. Check your speaking below','');saveDraft();if($('tx').value.trim())renderFeedback()}});
+}
+function webEngine(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const hP=[],hF=[],hS=[];let rec=null,want=false,st='idle',mr=null,srFail=null;
+ const set=(x,reason)=>{st=x;hS.forEach(f=>f({state:x,reason}))};
+ function startAudio(){
+  if(!navigator.mediaDevices||!window.MediaRecorder)return;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+   if(!want){s.getTracks().forEach(t=>t.stop());return}
+   const chunks=[];mr=new MediaRecorder(s);
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   mr.onstop=()=>{showRecording(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));s.getTracks().forEach(t=>t.stop())};
+   mr.start();
+  }).catch(()=>toast('Microphone blocked: allow it in the browser to save your audio.'));
+ }
+ function startSR(){
+  if(!SR)return;
+  rec=new SR();rec.lang='es-ES';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const t=r[0].transcript.trim();if(t)hF.forEach(f=>f({text:' '+t}))}else interim+=r[0].transcript}hP.forEach(f=>f({text:interim}))};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){srFail=e.error;toast('Your words can’t be typed out here, but your voice is still recording. Type your answer below.')}};
+  rec.onend=()=>{if(want&&!srFail){try{rec.start()}catch(_){}}};
+  try{rec.start()}catch(_){}
+ }
+ return{auto:true,
+  start(){if(st!=='idle')return Promise.resolve();want=true;srFail=null;startSR();startAudio();set('listening');return Promise.resolve()},
+  stop(){want=false;try{rec&&rec.stop()}catch(_){}try{mr&&mr.state!=='inactive'&&mr.stop()}catch(_){}set('idle','stopped');return Promise.resolve()},
+  onPartial(f){hP.push(f)},onFinal(f){hF.push(f)},onState(f){hS.push(f)}
+ };
+}
+
+/* ---------- portfolio ---------- */
+let log=store.get('voz.log',[]);
+function renderLog(){
+ $('logEmpty').hidden=!!log.length;
+ $('logBody').innerHTML=log.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<tr><td>${esc(r.d)}</td><td>${esc(r.what)}</td><td>${esc(r.time)}</td><td>${esc(r.n)}</td><td>${esc(r.ind)}</td><td><button type="button" class="b alt" data-del="${i}" style="padding:6px 12px;min-height:40px">Remove</button></td></tr>`).join('');
+}
+function logText(){return 'La Voz del Caballero: speaking practice log\n\n'+log.map((r,i)=>`Attempt ${i+1} · ${r.d}\n${r.what}\nTime: ${r.time} · Words: ${r.n}\nResults: ${r.ind}\nSelf-check: ${r.self||'—'}\nTranscript:\n${r.tx}\n`).join('\n----------\n\n')}
+$('save').addEventListener('click',()=>{
+ const t=$('tx').value.trim();if(!t){toast('Nothing to save yet.');return}
+ renderFeedback();const a=last,now=new Date();
+ log.push({d:now.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),what:`${L().name} · ${T().title} · ${mode==='pres'?'Presentation':'Conversation'}`,time:mode==='pres'?(secs?fmt(secs):'—'):`4 × ${L().conv} s`,n:a.n,ind:a.ind.map(([k,v])=>k+': '+LV[v]).join(' · '),self:selfText(),tx:t});
+ store.set('voz.log',log);renderLog();toast('Saved to your portfolio.');
+});
+$('logBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;log.splice(+b.dataset.del,1);store.set('voz.log',log);renderLog()});
+$('copyLog').addEventListener('click',()=>{if(!log.length){toast('Save at least one attempt first.');return}copy(logText(),'Log copied. Paste it into Schoology.')});
+
+/* ---------- start ---------- */
+const cl=window.claude;
+if(cl&&cl.use){
+ cl.use('dictation').then(d=>{if(!d){$('micHint').textContent='The microphone isn’t available in this browser. Type your answer below.';return}wire(d,'Press the mic and speak. Press it again when you’re done.')}).catch(()=>{$('micHint').textContent='The microphone isn’t available. Type your answer below.'});
+ cl.use('sample').then(s=>{if(!s)return;$('claudeBox').hidden=false;
+  $('askAI').addEventListener('click',async()=>{const t=$('tx').value.trim();if(!t){toast('Record or type an answer first.');return}
+   $('askAI').disabled=true;$('aiOut').textContent='Thinking…';
+   try{await s(mode==='pres'?gemPres(true):gemInt(true),{modelTier:'quick',onText:({text})=>{$('aiOut').textContent=text}})}catch(e){$('aiOut').textContent='Couldn’t generate feedback.'}
+   $('askAI').disabled=false})}).catch(()=>{});
+ cl.use('downloads').then(d=>{if(!d)return;$('dlLog').hidden=false;$('dlLog').addEventListener('click',()=>{d.save({filename:'speaking-practice-log.txt',data:logText()}).catch(()=>toast('The file wasn’t downloaded.'))})}).catch(()=>{});
+}else{
+ const hasSR=!!(window.SpeechRecognition||window.webkitSpeechRecognition),hasRec=!!(navigator.mediaDevices&&window.MediaRecorder);
+ if(hasSR||hasRec)wire(webEngine(),hasSR?'Press the mic and speak. Press it again when you’re done. Your recording stays on this device.':'This browser can record you but can’t type out your words. Use Chrome or Safari, or type your answer below.');
+ else $('micHint').textContent='Recording isn’t available in this browser. Use Chrome or Safari, or type your answer below.';
+ $('dlLog').hidden=false;
+ $('dlLog').addEventListener('click',()=>{if(!log.length){toast('Save at least one attempt first.');return}const u=URL.createObjectURL(new Blob([logText()],{type:'text/plain'}));const x=document.createElement('a');x.href=u;x.download='speaking-practice-log.txt';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+}
+refresh();renderLog();
+}
+</script>
+</body>
+</html>
